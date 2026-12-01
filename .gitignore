@@ -1,0 +1,7 @@
+# Coursework PDFs (contain photos of real people) — kept local only
+*.pdf
+# Raw map downloads (11 MB); geo.js is generated from these and is committed
+build/data/
+build/contact_sheet.png
+.DS_Store
+.vercel
