@@ -31,7 +31,7 @@ body{user-select:none;-webkit-user-select:none;cursor:default}
 .piece{position:absolute;visibility:hidden;pointer-events:none}
 .piece.on,.piece.off{visibility:visible}
 .piece.on{pointer-events:auto}
-.slap,.boil{height:100%}
+.slap,.boil,.still{height:100%}
 .slap{transform-origin:50% 50%;filter:drop-shadow(5px 7px 0 rgba(29,28,32,.2))}
 .piece.on>.slap{animation:slap .33s steps(1,end) both}
 .piece.ink.on>.slap{animation:inkin .5s steps(6,end) both}
@@ -955,10 +955,12 @@ buildMap();buildGlobe();
 const layers={};
 for(const k in SHOTS){const s=SHOTS[k];const L=document.createElement('div');L.className='layer';
   L.style.left=(s.x-960/s.z)+'px';L.style.top=(s.y-540/s.z)+'px';L.style.transform=`scale(${1/s.z})`;world.appendChild(L);layers[k]=L;}
+// Only pieces with people in them 'boil' (jitter); everything else holds still.
+const PEOPLE=new Set(['cg_title','q_disp','grandma','cg_radio','disp','ft_disp','ft_cg','rp_official','official','k_cg','k_disp','hm_A','hm_C','hm_D','hm_E']);
 const rnd=rng(77);
 for(const p of PIECES){const el=document.createElement('div');el.className='piece'+(p.ink?' ink':'')+(p.cls?' '+p.cls:'');el.id='pc-'+p.id;
   el.style.cssText=`left:${p.x}px;top:${p.y}px;${p.w?`width:${p.w}px;`:''}${p.h?`height:${p.h}px;`:''}transform:rotate(${p.rot}deg)`;
-  el.innerHTML=`<div class="slap"><div class="boil" style="animation-delay:-${(rnd()*.33).toFixed(2)}s">${p.html}</div></div>`;
+  el.innerHTML=`<div class="slap"><div class="${PEOPLE.has(p.id)?'boil':'still'}" style="animation-delay:-${(rnd()*.33).toFixed(2)}s">${p.html}</div></div>`;
   layers[p.shot].appendChild(el);p.el=el;}
 
 /* ------------------------------ CAMERA ------------------------------ */
