@@ -5,3 +5,4 @@ build/data/
 build/contact_sheet.png
 .DS_Store
 .vercel
+.env*
