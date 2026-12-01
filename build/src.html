@@ -38,6 +38,13 @@ body{user-select:none;-webkit-user-select:none;cursor:default}
 .piece.off>.slap{animation:peel .25s steps(1,end) both}
 .piece.instant>.slap{animation:none!important}
 .piece.flat>.slap{filter:none}
+.piece.noslap>.slap{animation:none!important}
+.curtain{position:absolute;top:0;width:980px;height:1080px;filter:drop-shadow(6px 0 0 rgba(29,28,32,.22))}
+.curtain.l{left:0;transform-origin:0 50%}
+.curtain.r{right:0;transform-origin:100% 50%;filter:drop-shadow(-6px 0 0 rgba(29,28,32,.22))}
+.piece.on .curtain{animation:curtainOpen 1.4s steps(12,end) both;animation-delay:.9s}
+.piece.instant .curtain{animation:none;transform:scaleX(.16)}
+@keyframes curtainOpen{from{transform:scaleX(1)}to{transform:scaleX(.16)}}
 .boil{animation:boil .33s steps(1,end) infinite}
 #stage.frozen .boil{animation-play-state:paused}
 @keyframes slap{0%{opacity:0;transform:scale(1.1)}1%{opacity:1;transform:scale(1.1)}34%{transform:scale(.98)}67%,100%{opacity:1;transform:scale(1)}}
@@ -820,13 +827,13 @@ piece('ft_stage','shop',40,40,1840,stageSheet(`
   <rect x="1080" y="110" width="300" height="420" fill="${G4}" stroke="${INK}" stroke-width="4"/><line x1="1230" y1="110" x2="1230" y2="530" stroke="${INK}" stroke-width="3"/>
   <rect x="1100" y="130" width="110" height="380" fill="${SH}" stroke="${INK}" stroke-width="2"/><rect x="1250" y="130" width="110" height="380" fill="${SH}" stroke="${INK}" stroke-width="2"/>
   ${[0,1,2,3,4,5,6].map(i=>`<line x1="1110" y1="${170+i*50}" x2="1200" y2="${170+i*50}" stroke="${G3}" stroke-width="3"/>`).join('')}
-  <rect x="1500" y="210" width="230" height="160" fill="${SH}" stroke="${INK}" stroke-width="3" transform="rotate(3 1615 290)"/>
-  <text x="1615" y="282" text-anchor="middle" font-family="Special Elite, monospace" font-size="30" fill="${INK}" transform="rotate(3 1615 290)">OPEN</text>
-  <text x="1615" y="324" text-anchor="middle" font-family="Special Elite, monospace" font-size="26" fill="${INK}" transform="rotate(3 1615 290)">7am – 9pm</text>`),{h:1000,rot:-.3});
-piece('ft_sign','shop',520,90,560,`<div style="background:${INK};color:${SH};font:58px/1 var(--anton);letter-spacing:.06em;padding:18px 26px;text-align:center">DUKA LA DAWA</div>`,{rot:-1.5});
+  <rect x="1430" y="230" width="230" height="160" fill="${SH}" stroke="${INK}" stroke-width="3" transform="rotate(3 1545 310)"/>
+  <text x="1545" y="302" text-anchor="middle" font-family="Special Elite, monospace" font-size="30" fill="${INK}" transform="rotate(3 1545 310)">OPEN</text>
+  <text x="1545" y="344" text-anchor="middle" font-family="Special Elite, monospace" font-size="26" fill="${INK}" transform="rotate(3 1545 310)">7am – 9pm</text>`),{h:1000,rot:-.3});
+piece('ft_sign','shop',520,150,560,`<div style="background:${INK};color:${SH};font:58px/1 var(--anton);letter-spacing:.06em;padding:18px 26px;text-align:center">DUKA LA DAWA</div>`,{rot:-1.5});
 piece('ft_disp','shop',430,250,720,`<div class="cut">${dispenser()}</div>`,{rot:-.5});
-piece('ft_cg','shop',90,330,330,`<div class="cut">${caregiver()}</div>`,{rot:1.2});
-piece('ft_tag','shop',90,110,0,`<div class="tag" style="font:42px/1.1 var(--marker);white-space:nowrap">Forum theater</div>`,{rot:-2});
+piece('ft_cg','shop',200,330,330,`<div class="cut">${caregiver()}</div>`,{rot:1.2});
+piece('ft_tag','shop',210,920,0,`<div class="tag" style="font:42px/1.1 var(--marker);white-space:nowrap">Forum theater</div>`,{rot:-2});
 // role-play: CHMT meeting room
 const tableInner=`
   <rect x="20" y="40" width="960" height="34" fill="${G2}" stroke="${INK}" stroke-width="4"/>
@@ -840,11 +847,23 @@ const tableSVG=`<svg viewBox="0 0 1000 300" width="100%">${cutG(tableInner)}</sv
 piece('rp_stage','council',40,40,1840,stageSheet(`
   ${[180,560].map(x=>`<rect x="${x}" y="120" width="260" height="330" fill="${BD}" stroke="${INK}" stroke-width="5"/><line x1="${x+130}" y1="120" x2="${x+130}" y2="450" stroke="${INK}" stroke-width="4"/><line x1="${x}" y1="285" x2="${x+260}" y2="285" stroke="${INK}" stroke-width="4"/>
      ${Array.from({length:9},(_,i)=>`<line x1="${x+8}" y1="${136+i*34}" x2="${x+252}" y2="${126+i*34}" stroke="${INK}" stroke-width="2" opacity=".22"/>`).join('')}`).join('')}
-  <circle cx="1650" cy="190" r="62" fill="${SH}" stroke="${INK}" stroke-width="5"/><line x1="1650" y1="190" x2="1650" y2="148" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><line x1="1650" y1="190" x2="1680" y2="204" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`),{h:1000,rot:.3});
-piece('rp_leaf','council',1010,130,470,`<div class="sheet torn" style="padding:22px 26px;border-left:14px solid ${YEL}"><div class="cas" style="font-size:44px;line-height:1.1">Dawa moja.<br>Ujumbe mmoja.</div><div class="cas" style="font-size:28px;font-style:italic;margin-top:6px">One medicine. One message.</div></div>`,{rot:2});
+  <circle cx="1560" cy="230" r="62" fill="${SH}" stroke="${INK}" stroke-width="5"/><line x1="1560" y1="230" x2="1560" y2="188" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><line x1="1560" y1="230" x2="1590" y2="244" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`),{h:1000,rot:.3});
+piece('rp_leaf','council',1000,170,470,`<div class="sheet torn" style="padding:22px 26px;border-left:14px solid ${YEL}"><div class="cas" style="font-size:44px;line-height:1.1">Dawa moja.<br>Ujumbe mmoja.</div><div class="cas" style="font-size:28px;font-style:italic;margin-top:6px">One medicine. One message.</div></div>`,{rot:2});
 piece('rp_official','council',955,330,300,`<div class="cut">${official()}</div>`,{rot:0});
 piece('rp_table','council',560,660,1000,`<div class="cut">${tableSVG}</div>`,{rot:0});
-piece('rp_tag','council',90,520,0,`<div class="tag" style="font:42px/1.1 var(--marker);white-space:nowrap">Role-play · meeting the CHMT</div>`,{rot:-2});
+piece('rp_tag','council',210,520,0,`<div class="tag" style="font:42px/1.1 var(--marker);white-space:nowrap">Role-play · meeting the CHMT</div>`,{rot:-2});
+
+
+// ----- Stage curtains for the two acted scenes: yellow drapes that open to the sides
+const drape=(side)=>{let o=`<svg viewBox="0 0 980 1080" width="980" height="1080" preserveAspectRatio="none"><path d="M0 0 H980 V1040 Q735 1080 490 1050 Q245 1080 0 1040Z" fill="${YEL}"/>`;
+  for(let x=40;x<980;x+=70)o+=`<path d="M${x} 0 C ${x-14} 360, ${x+16} 720, ${x-6} 1060" fill="none" stroke="${INK}" stroke-width="5" opacity=".38"/><path d="M${x+28} 0 C ${x+20} 380, ${x+38} 700, ${x+26} 1060" fill="none" stroke="${SH}" stroke-width="6" opacity=".35"/>`;
+  return o+`<path d="M${side==='l'?976:4} 0 V1050" stroke="${INK}" stroke-width="8"/></svg>`;};
+const valance=()=>{let d='M0 0 H1920 V96';for(let x=1920;x>0;x-=120)d+=` Q${x-60} 176 ${x-120} 96`;d+=' Z';
+  return `<svg viewBox="0 0 1920 190" width="1920" height="190" style="position:absolute;left:0;top:0"><path d="${d}" fill="${YEL}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+   ${Array.from({length:16},(_,i)=>`<path d="M${i*120+20} 10 V100" stroke="${INK}" stroke-width="4" opacity=".3"/>`).join('')}<line x1="0" y1="22" x2="1920" y2="22" stroke="${INK}" stroke-width="5" opacity=".5"/></svg>`;};
+const curtainHTML=`<div class="curtain l">${drape('l')}</div><div class="curtain r">${drape('r')}</div>${valance()}`;
+piece('ft_curtain','shop',0,0,1920,curtainHTML,{h:1080,cls:'flat noslap'});
+piece('rp_curtain','council',0,0,1920,curtainHTML,{h:1080,cls:'flat noslap'});
 
 // ===== 5. ADVOCACY =====
 piece('bldg','council',30,180,780,`<div class="cut">${council()}</div>`,{rot:-.8});
@@ -930,7 +949,7 @@ But a caregiver can only follow that if the answer at the counter is right. Jose
  B(4,'shop',['disp','sh_title','step1','step2','dcard','step3'],20,`Three: teach-back. The caregiver says the schedule back before they leave.`,'Step 3'),
  B(4,'shop',['disp','sh_title','step1','step2','dcard','step3','step4'],20,`Four: if a child vomits a dose, the dispenser gives the vomited-dose rule from the national guidelines.`,'Step 4'),
  B(4,'pins',['pin_map','pin_title','pin_goal','pin_note'],25,`And this isn’t one shop. The standard goes to every ADDO and medical store across Muheza District. Each pin is a drug shop. (The positions are illustrative, not a real map of shops.) Watch them turn yellow: our target is that by the end of the 12-week pilot, at least 75% of participating facilities display or routinely use the dosing card.`,'Pharmacy pins across the district'),
- B(4,'shop',['ft_stage','ft_sign','ft_disp','ft_cg','ft_tag'],65,`(BACKDROP: leave this up while you read your scene from the script. Click to move on when you finish.)`,'Forum theater: read the script'),
+ B(4,'shop',['ft_stage','ft_sign','ft_disp','ft_cg','ft_tag','ft_curtain'],65,`(BACKDROP: leave this up while you read your scene from the script. Click to move on when you finish.)`,'Forum theater: read the script'),
  B(4,'cycle',['route','stopA','stopB','stopC','stopD','cyc_c'],45,`The network runs as a 12-month cycle, starting with a 12-week pilot in January. One: a two-hour launch workshop with forum theater, a public pledge and a shop sign. Two: peer champions and a WhatsApp group keep it alive. Three: quarterly mystery clients check what is actually said at the counter. Four: refreshers, and the cycle starts again.`,'12-month cycle'),
  B(4,'targets',['tg_title','tg80','tg75','tg_k'],50,`Our targets, by the end of the 12-week pilot. First: at least 80% of participating health workers and dispensers correctly do every step of the counseling standard in a mystery-client visit, at least 20 percentage points above baseline. Second: at least 75% of participating facilities display or routinely use the dosing card. Is that realistic? In rural Kenya, drug-retailer training raised the share of shop-treated childhood fevers given an adequate dose from ${MARSH_FROM} to ${MARSH_TO}. Jeffery will explain how we make it last.`,'Two targets'),
 
@@ -940,7 +959,7 @@ But a caregiver can only follow that if the answer at the counter is right. Jose
  B(5,'council',['bldg','official','cn_title','ask1','ask2','ask3'],15,`Three: co-host the January town hall that launches the 12-week pilot.`,'Ask 3: Co-host'),
  B(5,'council',['bldg','official','cn_title','ask1','ask2','ask3','ask4'],15,`Four: budget a line for dosing cards and refreshers in the next Comprehensive Council Health Plan.`,'Ask 4: Budget'),
  B(5,'council',['bldg','official','cn_title','objective','leaflet'],25,`Our objective: a meeting within two weeks, then written endorsement, a named lead and a timeline before the January launch, ahead of the March to May rainy season when demand for AL peaks. If we don’t get a commitment within four weeks, we escalate: written support from at least 75% of the facilities and ADDOs invited to the pilot, at least five caregiver testimonies, and a jointly signed advocacy letter. We leave behind a bilingual leaflet. Its headline: Dawa moja. Ujumbe mmoja. One medicine. One message.`,'Objective, Plan B + leaflet'),
- B(5,'council',['rp_stage','rp_leaf','rp_official','rp_table','rp_tag'],65,`(BACKDROP: leave this up while you act.) Role-play: Jeffery pitches, and Nikki plays the District Pharmacist. Press R to show the teleprompter in this panel and in the presenter window (P). It never appears on the projected slide.`,'Role-play: 60-second pitch',{pitch:1}),
+ B(5,'council',['rp_stage','rp_leaf','rp_official','rp_table','rp_tag','rp_curtain'],65,`(BACKDROP: leave this up while you act.) Role-play: Jeffery pitches, and Nikki plays the District Pharmacist. Press R to show the teleprompter in this panel and in the presenter window (P). It never appears on the projected slide.`,'Role-play: 60-second pitch',{pitch:1}),
 
  B(6,'close',['k_cg','k_radio','k_disp','k_council','k_arrows','cap1','cap2','cap3','k_tag'],35,`Put together: caregivers ask, dispensers answer the same way, and the district makes it last. One schedule, 0, 8, 24, 36, 48 and 60 hours, from the radio to the counter to the council. Our goal: on-time dosing from 34% to 50% in 12 months.`,'All three levels connected'),
  B(6,'thanks',['thanks'],15,`Asante sana, thank you. We’re happy to take questions.`,'Asante sana. Questions?'),
@@ -1049,7 +1068,7 @@ function go(n,animate=true){
   if(!b.radio){spot.pause();}
   simama(b.simama?'button':'off');
   signPins(b.shot==='pins',animate);
-  document.getElementById('nts').style.display=(b.shot==='home'||n===0)?'none':'';
+  document.getElementById('nts').style.display=(b.shot==='home'||n===0||b.show.some(id=>id.endsWith('_curtain')))?'none':'';
   for(const[id,shot]of[['paintTZ','africa'],['paintTanga','tz']]){const e=document.getElementById(id),on=b.shot===shot;
     e.classList.remove('sweep');if(on&&animate&&moved){void e.getBoundingClientRect();e.classList.add('sweep');}e.classList.toggle('show',on);}
   try{history.replaceState(null,'','#b='+n);}catch(e){}
