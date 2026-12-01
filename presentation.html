@@ -274,9 +274,8 @@ const SECTIONS = [
 // RELIEF is a guess; set it to the moment the narrator says "You jolt awake."
 const CUE_THREAT = 33.0;
 const CUE_RELIEF = 54.0;
-// Kenya comparison (Marsh et al., 2004). The prompt says 8% -> 33%; the team's
-// advocacy brief and one-pager say 1% -> 28%. Confirm and edit both numbers here.
-const MARSH_FROM = '8%', MARSH_TO = '33%';
+// Kenya comparison (Marsh et al., 2004), as worded in the Assignment 4 brief and one-pager.
+const MARSH_FROM = '1%', MARSH_TO = '28%';
 
 /* ========================================================================= */
 const INK='#1D1C20', YEL='#EDBD2E', SH='#F1EDE4', BD='#EFEBE3';
@@ -756,7 +755,7 @@ piece('toc_board','toc',60,30,1800,`<div class="sheet torn" style="height:1010px
    <div>Level of influence</div><div>Inputs, for which audience</div><div>Immediate outcomes / outputs</div><div>Outcomes</div><div>Impact</div></div></div>`,{h:1010});
 const tocRow=(lvl,a,cells)=>`<div class="tocrow"><div class="lvl">${lvl}<small>${a}</small></div>${cells.map(c=>`<div>${c}</div>`).join('')}</div>`;
 piece('row1','toc',100,262,1430,tocRow('Individual','Assignment 2',['Swahili radio spot on TK FM 88.5 &amp; Radio Ihsaan → caregivers of children under 15','Caregivers hear one call to action: know exactly when the next dose is due','Caregivers leave the shop knowing the next dose time, and ask for it']),{ink:1});
-piece('row2','toc',100,492,1430,tocRow('Community','Assignment 3',['MSETO Saa Sahihi: workshop, pledge, sun/moon card, peer champions → drug dispensers','80% of shops sign within 6 months; 70% of clients leave with the next-dose time written','Correct schedule in 85% of mystery-client visits (from ~61%)']),{ink:1});
+piece('row2','toc',100,492,1430,tocRow('Community','Assignment 3',['MSETO Saa Sahihi: workshop, pledge, sun/moon card, peer champions → drug dispensers','Dispensers trained in the standard; 75% of participating facilities display or use the dosing card','80% of dispensers do every counseling step in mystery-client visits (+20 points from baseline)']),{ink:1});
 piece('row3','toc',100,722,1430,tocRow('Advocacy','Assignment 4',['Four asks to the Muheza CHMT; District Pharmacist as key ally','A meeting within 2 weeks; written endorsement, a named lead and a timeline before January','Standard checked in supervision visits; budget line in the next CCHP']),{ink:1});
 piece('impact','toc',1540,262,290,`<div style="background:${YEL};height:680px;box-sizing:border-box;padding:28px 22px;border-top:3px solid ${INK}">
   <div class="ty" style="font-size:30px;line-height:1.25">On-time dosing among caregivers</div>
@@ -807,18 +806,18 @@ piece('stopC','cycle',1240,840,640,`<div class="typed torn"><b>Quarterly mystery
 piece('stopD','cycle',60,840,620,`<div class="typed torn"><b>Refreshers</b>, then the cycle starts again</div>`,{rot:1.4});
 piece('cyc_c','cycle',650,450,620,`<div class="tag plain" style="text-align:center"><div style="font:58px/1.05 var(--marker)">12-month cycle</div><div style="margin-top:6px">12-week pilot launches in January</div></div>`,{rot:-1});
 
-piece('tg_title','targets',110,60,0,`<div class="tag" style="font:52px/1.1 var(--marker);white-space:nowrap">Targets for the network</div>`,{rot:-1.5});
+piece('tg_title','targets',110,60,0,`<div class="tag" style="font:52px/1.1 var(--marker);white-space:nowrap">Targets by the end of the 12-week pilot</div>`,{rot:-1.5});
 const tgt=(n,t)=>`<div class="typed torn" style="height:400px;box-sizing:border-box"><div class="big" style="font-size:170px">${n}</div><div style="margin-top:14px">${t}</div></div>`;
-piece('tg85','targets',80,230,540,tgt('85%','of mystery-client visits get the correct schedule (from about 61%)'),{rot:-1.5});
-piece('tg70','targets',690,250,540,tgt('70%','of clients leave with the next dose’s time written down'),{rot:1});
-piece('tg80','targets',1300,230,540,tgt('80%','of shops sign the pledge within 6 months'),{rot:-.8});
-piece('tg_k','targets',250,770,1420,`<div class="tag plain" style="font-size:32px;line-height:1.35">For comparison: in Kenya, drug-retailer training raised adequate dosing from <span class="an" style="font-size:44px">${MARSH_FROM}</span> to <span class="an" style="font-size:44px">${MARSH_TO}</span> in one year (Marsh et al., 2004).</div>`,{rot:.5});
+const tgt2=(n,t,sub)=>`<div class="typed torn" style="height:470px;box-sizing:border-box"><div class="big" style="font-size:190px">${n}</div><div style="margin-top:14px;font-size:32px">${t}</div><div style="margin-top:14px;font-size:28px;border-top:3px dashed ${INK};padding-top:12px">${sub}</div></div>`;
+piece('tg80','targets',140,220,780,tgt2('80%','of participating health workers and dispensers correctly do every step of the counseling standard in a simulated-patient (mystery-client) visit','At least 20 percentage points above baseline'),{rot:-1.2});
+piece('tg75','targets',1010,240,780,tgt2('75%','of participating facilities display or routinely use the visual dosing card','Sun/moon card with the next dose’s time'),{rot:1});
+piece('tg_k','targets',250,770,1420,`<div class="tag plain" style="font-size:32px;line-height:1.35">For comparison: in rural Kenya, drug-retailer training raised the share of shop-treated childhood fevers given an adequate dose from <span class="an" style="font-size:44px">${MARSH_FROM}</span> to <span class="an" style="font-size:44px">${MARSH_TO}</span> (Marsh et al., 2004).</div>`,{rot:.5});
 
 
 // Pharmacy pins across Muheza District. ILLUSTRATIVE: positions are random points inside the real
 // district boundary, not actual shop locations. Set SHOP_COUNT to your real number of participating
 // shops to show it on screen (and to draw that many pins, up to 120).
-const SHOP_COUNT=null, PIN_N=SHOP_COUNT?Math.min(120,SHOP_COUNT):40, SIGNED=Math.round(PIN_N*.8);
+const SHOP_COUNT=null, PIN_N=SHOP_COUNT?Math.min(120,SHOP_COUNT):40, SIGNED=Math.round(PIN_N*.75);
 {
   const poly=GEO.MUHEZA_LL, inside=(x,y)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c;}return c;};
   const r=rng(2024),pts=[];let guard=0;
@@ -834,7 +833,7 @@ const SHOP_COUNT=null, PIN_N=SHOP_COUNT?Math.min(120,SHOP_COUNT):40, SIGNED=Math
 }
 piece('pin_title','pins',40,60,520,`<div class="typed torn"><div class="cas" style="font-size:52px;line-height:1.05">One standard, every shop in Muheza</div>
   <div style="margin-top:14px">${SHOP_COUNT?`<span class="an" style="font-size:64px">${SHOP_COUNT}</span> drug shops (ADDOs and medical stores) in the network`:'Each pin is a drug shop: an ADDO or medical store'}</div></div>`,{rot:-1.5});
-piece('pin_goal','pins',1440,300,440,`<div class="tag plain"><div class="big" style="font-size:150px">80%</div><div style="margin-top:10px">of shops sign the pledge within 6 months <span class="mk">(yellow)</span></div></div>`,{rot:2});
+piece('pin_goal','pins',1440,300,440,`<div class="tag plain"><div class="big" style="font-size:150px">75%</div><div style="margin-top:10px">of participating facilities display or use the dosing card <span class="mk">(yellow)</span></div></div>`,{rot:2});
 piece('pin_note','pins',1450,860,420,`<div class="typed" style="font-size:28px">${SHOP_COUNT?'Pin positions illustrative':'Illustrative: not actual shop locations or counts'}</div>`,{rot:-1});
 
 
@@ -943,7 +942,7 @@ const BEATS=[
 
  B(2,'toc',['toc_board'],30,`Our theory of change works at three levels of influence. For each level: what we put in and for whom, what it produces right away, what changes, and the impact we’re aiming for.`,'Theory of change board'),
  B(2,'toc',['toc_board','row1'],40,`At the individual level, the input is our Swahili radio spot on TK FM 88.5 and Radio Ihsaan, for caregivers of children under 15. The immediate output: caregivers hear one call to action, know exactly when the next dose is due. The outcome: caregivers leave the shop knowing the next dose time, and they ask for it.`,'Row 1: Individual'),
- B(2,'toc',['toc_board','row1','row2'],45,`At the community level, the input is MSETO Saa Sahihi, a network of drug dispensers, with a workshop, a public pledge, a sun-and-moon dosing card and peer champions. The outputs: 80% of shops sign within 6 months, and 70% of clients leave with the next dose time written down. The outcome: the correct schedule in 85% of mystery-client visits, up from about 61%.`,'Row 2: Community'),
+ B(2,'toc',['toc_board','row1','row2'],45,`At the community level, the input is MSETO Saa Sahihi, a network of drug dispensers, with a workshop, a public pledge, a sun-and-moon dosing card and peer champions. The outputs: dispensers trained in the standard, and at least 75% of participating facilities displaying or using the dosing card. The outcome: at least 80% of dispensers doing every step of the counseling standard in mystery-client visits, at least 20 percentage points above baseline.`,'Row 2: Community'),
  B(2,'toc',['toc_board','row1','row2','row3'],35,`At the advocacy level, we bring four asks to the Muheza Council Health Management Team, with the District Pharmacist as our key ally. The output is a meeting within two weeks and a written endorsement. The outcome: the standard is checked in supervision visits, with a budget line in the next Comprehensive Council Health Plan.`,'Row 3: Advocacy'),
  B(2,'toc',['toc_board','row1','row2','row3','impact'],30,`All three levels point at one shared impact: on-time dosing among caregivers rises from 34% to 50% within 12 months. Musinga will start with the caregivers.`,'Impact highlighted'),
 
@@ -958,12 +957,12 @@ But a caregiver can only follow that if the answer at the counter is right. Jose
  B(4,'shop',['disp','sh_title','step1','step2','dcard'],20,`Two: write the next dose’s clock time on the card. Not “8 hourly.” An actual time, on our sun-and-moon card.`,'Step 2 + dosing card'),
  B(4,'shop',['disp','sh_title','step1','step2','dcard','step3'],20,`Three: teach-back. The caregiver says the schedule back before they leave.`,'Step 3'),
  B(4,'shop',['disp','sh_title','step1','step2','dcard','step3','step4'],20,`Four: if a child vomits a dose, the dispenser gives the vomited-dose rule from the national guidelines.`,'Step 4'),
- B(4,'pins',['pin_map','pin_title','pin_goal','pin_note'],25,`And this isn’t one shop. The standard goes to every ADDO and medical store across Muheza District. Each pin is a drug shop. (The positions are illustrative, not a real map of shops.) Watch them turn yellow: our target is that 80% of shops sign the pledge within six months.`,'Pharmacy pins across the district'),
+ B(4,'pins',['pin_map','pin_title','pin_goal','pin_note'],25,`And this isn’t one shop. The standard goes to every ADDO and medical store across Muheza District. Each pin is a drug shop. (The positions are illustrative, not a real map of shops.) Watch them turn yellow: our target is that by the end of the 12-week pilot, at least 75% of participating facilities display or routinely use the dosing card.`,'Pharmacy pins across the district'),
  B(4,'shop',['ft_stage','ft_sign','ft_disp','ft_cg','ft_tag'],65,`(BACKDROP: leave this up while you act.) At the launch workshop we use forum theater. Dispensers act out a busy counter, and anyone watching can shout “SIMAMA!”, stop, to freeze the scene and fix it. Back at the counter, let’s try it.
 (Act out a quick, rushed sale: “Take it 8 hourly… or 12, whatever.” When the class shouts SIMAMA, CLICK THE YELLOW BUTTON.)
 Dose 1 was taken at 8 a.m. When is dose 2 really due? (Take answers, then click their answer on the clock. Correct: 4 p.m., 8 hours later.)`,'SIMAMA! forum theater (live)',{simama:1}),
  B(4,'cycle',['route','stopA','stopB','stopC','stopD','cyc_c'],45,`The network runs as a 12-month cycle, starting with a 12-week pilot in January. One: a one-day launch workshop with forum theater, a public pledge and a shop sign. Two: peer champions and a WhatsApp group keep it alive. Three: quarterly mystery clients check what is actually said at the counter. Four: refreshers, and the cycle starts again.`,'12-month cycle'),
- B(4,'targets',['tg_title','tg85','tg70','tg80','tg_k'],50,`Our targets: the correct schedule in 85% of mystery-client visits, up from about 61%. 70% of clients leave with the next dose time written down. And 80% of shops sign within 6 months. Is that realistic? In Kenya, drug-retailer training raised adequate dosing from ${MARSH_FROM} to ${MARSH_TO} in one year. Jeffery will explain how we make it last.`,'Three targets'),
+ B(4,'targets',['tg_title','tg80','tg75','tg_k'],50,`Our targets, by the end of the 12-week pilot. First: at least 80% of participating health workers and dispensers correctly do every step of the counseling standard in a mystery-client visit, at least 20 percentage points above baseline. Second: at least 75% of participating facilities display or routinely use the dosing card. Is that realistic? In rural Kenya, drug-retailer training raised the share of shop-treated childhood fevers given an adequate dose from ${MARSH_FROM} to ${MARSH_TO}. Jeffery will explain how we make it last.`,'Two targets'),
 
  B(5,'council',['bldg','official','cn_title'],30,`To make the standard outlast our pilot, we go to the district. Our target is the Muheza Council Health Management Team, the CHMT, and our key ally is the District Pharmacist.`,'District council'),
  B(5,'council',['bldg','official','cn_title','ask1'],15,`We have four asks. One: endorse the standard in writing.`,'Ask 1: Endorse'),
@@ -1026,15 +1025,15 @@ function setPieces(show,animate,base){
   const want=new Set(show);let gone=0;
   for(const p of PIECES){const el=p.el;if(!want.has(p.id)&&el.classList.contains('on')){el.classList.remove('on','instant');
     if(animate){el.classList.add('off');setTimeout(()=>el.classList.remove('off'),300);gone++;}}}
-  if(gone&&animate)sfx.peel(0);
-  let k=0;
+  let k=0,popped=0;
   for(const id of show){const p=byId[id];if(!p){console.warn('missing piece',id);continue;}const el=p.el;
     if(el.classList.contains('on'))continue;el.classList.remove('off');
     el.classList.toggle('instant',!animate);
     el.querySelector('.slap').style.animationDelay=animate?(base+k*.14).toFixed(2)+'s':'0s';
-    void el.offsetWidth;el.classList.add('on');
-    if(animate&&k<8){const t=base+k*.14;if(p.ink)sfx.scratch(t+.02,.5);else if(p.cls.includes('flat'))sfx.scratch(t+.35,.7);else sfx.slap(t+.03);}
+    void el.offsetWidth;el.classList.add('on');if(!p.cls.includes('flat'))popped++;
     k++;}
+  // one quiet slap when something pops up on the same screen (no sound on camera moves)
+  if(animate&&popped&&base===0)sfx.slap(.03);
 }
 
 /* ------------------------------ PAPER SOUNDS ------------------------------ */
@@ -1060,7 +1059,7 @@ function thump(t,gain=.35){const c=ac();if(!c||!soundOn)return;const T=c.current
   const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(150,T);o.frequency.exponentialRampToValueAtTime(55,T+.09);
   g.gain.setValueAtTime(gain,T);g.gain.exponentialRampToValueAtTime(.0008,T+.11);o.connect(g).connect(MASTER);o.start(T);o.stop(T+.13);}
 const sfx={
-  slap:t=>{burst(t,.09,{f0:900+Math.random()*500,f1:500,q:.8,hp:250,gain:.55});burst(t+.005,.05,{f0:3200,q:1.2,hp:1800,gain:.18});thump(t,.28);},
+  slap:t=>{burst(t,.08,{f0:900+Math.random()*400,f1:500,q:.8,hp:250,gain:.3});thump(t,.14);},
   peel:t=>burst(t,.22,{f0:2600,f1:1400,q:.7,hp:900,gain:.12,crinkle:.7}),
   rustle:(t,dur=.8)=>{burst(t,dur,{f0:700,f1:2400,q:.6,hp:350,gain:.22,crinkle:.8,attack:.12});burst(t+dur*.45,dur*.5,{f0:2200,f1:1200,q:.9,hp:900,gain:.09,crinkle:.9,attack:.05});},
   scratch:(t,dur=.45)=>burst(t,dur,{f0:3800,f1:3000,q:2.5,hp:2500,gain:.1,crinkle:.95,attack:.02}),
@@ -1073,15 +1072,12 @@ function go(n,animate=true){
   n=Math.max(0,Math.min(BEATS.length-1,n));const prev=cur;cur=n;const b=BEATS[n];
   const moved=prev<0||BEATS[prev].shot!==b.shot;
   flyTo(SHOTS[b.shot],animate&&moved);
-  if(animate&&moved&&prev>=0){const big=Math.abs(Math.log(SHOTS[b.shot].z/SHOTS[BEATS[prev].shot].z))>2.5;sfx.rustle(0,big?1.2:.75);}
   setPieces(b.show,animate,moved?.55:0);
   paint(n<PAINT_BEAT?0:(n===PAINT_BEAT&&prev===n-1&&animate?2:1));
   if(!b.radio){spot.pause();}
   simama(b.simama?'button':'off');
   signPins(b.shot==='pins',animate);
   document.getElementById('nts').style.display=(b.shot==='home'||n===0)?'none':'';
-  if(animate&&b.shot==='pins'&&moved)for(let i=0;i<14;i++)sfx.tick(.95+i*.12+Math.random()*.05);
-  if(animate&&b.paint&&prev===n-1)sfx.rustle(.45,1.1);
   for(const[id,shot]of[['paintTZ','africa'],['paintTanga','tz']]){const e=document.getElementById(id),on=b.shot===shot;
     e.classList.remove('sweep');if(on&&animate&&moved){void e.getBoundingClientRect();e.classList.add('sweep');}e.classList.toggle('show',on);}
   try{history.replaceState(null,'','#b='+n);}catch(e){}
@@ -1103,7 +1099,7 @@ function vSchedule(){
   const b=BEATS[cur];if(cur>=BEATS.length-1){vtag.textContent='■ end of video';return;}
   if(b.radio){vAt(1800,()=>{spot.currentTime=0;spot.play().catch(()=>{});});spot.onended=()=>vAt(1500,next);vEnd=0;return;}
   let ms=dwell(b)*1000;
-  if(b.simama){vAt(2500,()=>simama('frozen'));vAt(6500,()=>{const g=document.querySelector('#clock .hr[data-h="4"]');if(g){pickHour(4,g);sfx.scratch(0,.5);}});ms=12500;}
+  if(b.simama){vAt(2500,()=>simama('frozen'));vAt(6500,()=>{const g=document.querySelector('#clock .hr[data-h="4"]');if(g)pickHour(4,g);});ms=12500;}
   vDur=ms;vEnd=performance.now()+ms;vAt(ms,next);
 }
 function setMode(m){
@@ -1171,7 +1167,7 @@ function simama(state){
   stage.classList.toggle('frozen',state==='frozen');
   if(state!=='frozen'){qres.className='';qres.innerHTML='';buildClock();}
 }
-simBtn.addEventListener('click',e=>{e.stopPropagation();simama('frozen');});
+simBtn.addEventListener('click',e=>{e.stopPropagation();simama('frozen');sfx.slap(0);});
 freeze.addEventListener('click',e=>e.stopPropagation());
 
 /* ------------------------------ NOTES / TIMER / PRESENTER ------------------------------ */
