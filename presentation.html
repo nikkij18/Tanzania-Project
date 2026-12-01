@@ -940,7 +940,15 @@ piece('refs','refs',50,30,1820,`<div class="sheet torn" style="height:1020px;box
   <div style="columns:2;column-gap:60px;font:28px/1.3 var(--caslon)">${REFS.map(r=>`<p style="margin:0 0 20px;padding-left:40px;text-indent:-40px;break-inside:avoid;overflow-wrap:anywhere">${r}</p>`).join('')}</div></div>`,{h:1020});
 
 /* ------------------------------- BEATS ------------------------------- */
-const PITCH=`Good morning, and thank you for your time. We are here about MSETO, artemether-lumefantrine, the first-line malaria treatment. In a survey of 422 Muheza residents, 99% said they finished it, but only 34% took it on the guideline schedule. A caregiver in a focus group said: “At one medical store I will be told 8 hourly, and at another 12 hourly… we patients don’t know who is correct.” Dispensers know the rule: in Tanzanian drug shops, 87 to 98% of dispensers knew the 8-hour rule, but only about 61% of patients were told the correct regimen. The problem is the message, not the medicine. Muheza dispensers are writing one counseling standard together, and we have four asks. Endorse it in writing. Designate the District Pharmacist as lead, with checks in supervision visits. Co-host the January town hall that launches our 12-week pilot. And budget a line for dosing cards and refreshers in the next Comprehensive Council Health Plan. Dawa moja. Ujumbe mmoja. One medicine, one message. Could we meet within the next two weeks?`;
+const PITCH=`JEFFERY: Thank you for seeing us before the rainy season. From March to May, Muheza hands out more MSETO than at any other time of year, and right now every shop explains it a little differently.
+NIKKI (District Pharmacist): Our dispensers know the regimen. We’ve trained them.
+JEFFERY: They do, and that’s the good news. The gap is at the counter. In Tanzanian drug shops, dispenser knowledge was high, yet only about six in ten patients left with the right instructions. Families here almost always finish the pack, but only about a third give the doses on time. Late doses mean repeat visits for your staff, and underdosing is how resistance starts.
+NIKKI: And the cost? Our budget is already split across malaria, maternal health and immunization.
+JEFFERY: It runs on people you already have. The main expense is printing dosing cards. When shopkeepers in rural Kenya were trained, it cost about four US dollars for each additional case treated correctly.
+NIKKI: So what do you need from us?
+JEFFERY: Your name on the standard, so the cards and counter signs carry the council’s authority. Your office leading it, checked during the supervision visits you already make. The January town hall, because competing shops will come to a council event when they wouldn’t come to each other’s. And a small line in the next council health plan, so this outlasts our pilot.
+NIKKI: Leave me the leaflet.
+JEFFERY: Here it is, in Swahili and English. Could we have your written endorsement before the January launch?`;
 const B=(sec,shot,show,secs,say,title,o={})=>({sec,shot,show,secs,say,title,...o});
 const BEATS=[
  B(1,'globe',['title','cg_title'],15,`Hi everyone. We’re ${TEAM.join(', ').replace(/, ([^,]*)$/,' and $1')}. Feeling better isn’t finished: that’s the problem we’re tackling. Our campaign is called “Give every dose its time,” and it’s about finishing the full course of one malaria medicine, and the one small detail that decides whether it works: the clock.`,'Title card over the world'),
@@ -988,7 +996,7 @@ But a caregiver can only follow that if the answer at the counter is right. So l
  B(5,'council',['bldg','official','cn_title','ask1','ask2','ask3'],15,`Three: co-host the January town hall that launches the 12-week pilot.`,'Ask 3: Co-host'),
  B(5,'council',['bldg','official','cn_title','ask1','ask2','ask3','ask4'],15,`Four: budget a line for dosing cards and refreshers in the next Comprehensive Council Health Plan.`,'Ask 4: Budget'),
  B(5,'council',['bldg','official','cn_title','objective','leaflet'],25,`Our objective: a meeting within two weeks, then written endorsement, a named lead and a timeline before the January launch, ahead of the March to May rainy season when demand for AL peaks. If we don’t get a commitment within four weeks, we escalate: written support from at least 75% of the facilities and ADDOs invited to the pilot, at least five caregiver testimonies, and a jointly signed advocacy letter. We leave behind a bilingual leaflet. Its headline: Dawa moja. Ujumbe mmoja. One medicine. One message. (Hand over to Jeffery and Nikki for the role-play.)`,'Objective, Plan B + leaflet'),
- B(5,'council',['rp_stage','rp_leaf','rp_official','rp_table','rp_tag','rp_curtain'],65,`(BACKDROP: leave this up while you act.) Role-play: Jeffery pitches, and Nikki plays the District Pharmacist. Press R to show the teleprompter in this panel and in the presenter window (P). It never appears on the projected slide.`,'Role-play: 60-second pitch',{pitch:1}),
+ B(5,'council',['rp_stage','rp_leaf','rp_official','rp_table','rp_tag','rp_curtain'],80,`(BACKDROP: leave this up while you act.) Role-play: Jeffery pitches, and Nikki plays the District Pharmacist, who pushes back on knowledge and cost. Press R to show the teleprompter in this panel and in the presenter window (P). It never appears on the projected slide.`,'Role-play: 60-second pitch',{pitch:1}),
 
  B(6,'close',['k_cg','k_radio','k_disp','k_council','k_arrows','cap1','cap2','cap3','k_tag'],35,`Put together: caregivers ask, dispensers answer the same way, and the district makes it last. One schedule, 0, 8, 24, 36, 48 and 60 hours, from the radio to the counter to the council. Our goal: on-time dosing from 34% to 50% in 12 months. (Hand over to Nikki.)`,'All three levels connected'),
  B(6,'thanks',['thanks'],15,`Asante sana, thank you. We’re happy to take questions.`,'Asante sana. Questions?'),
@@ -1210,7 +1218,7 @@ function renderNotes(){
   const {b,S,nx}=beatInfo();
   const html=`<div class="hd">Beat ${cur+1}/${BEATS.length} · §${S.n} ${S.name} · <span class="who">${b.pitch?ROLEPLAY_NOTE:b.who}</span>${BEATS[cur-1]&&BEATS[cur-1].who!==b.who?' · <b>HANDOFF</b>':''} · ~${b.secs}s · ${b.title}</div>
    <div>${esc(b.say).replace(/\n/g,'<br><br>')}</div>
-   ${teleprompter||b.pitch?`<div class="tp"><b>${teleprompter?'TELEPROMPTER (R to hide)':'Press R for the teleprompter'}</b>${teleprompter?'<br>'+esc(PITCH):''}</div>`:''}
+   ${teleprompter||b.pitch?`<div class="tp"><b>${teleprompter?'TELEPROMPTER (R to hide)':'Press R for the teleprompter'}</b>${teleprompter?'<br>'+esc(PITCH).replace(/\n/g,'<br>'):''}</div>`:''}
    <div class="nx">Next: ${nx?nx.title:'(end)'} · keys: → / space next · ← back · 1–6 sections · F full screen · N notes · T timer · R teleprompter · P presenter window · S sounds · V video mode · K key</div>`;
   notesEl.innerHTML=html;
   if(pw&&!pw.closed){const d=pw.document;d.getElementById('c').innerHTML=html;}
