@@ -7,7 +7,7 @@ import base64, pathlib
 here = pathlib.Path(__file__).resolve().parent
 root = here.parent
 src = (here / "src.html").read_text(encoding="utf-8")
-fonts = (here / "fonts.css").read_text(encoding="utf-8")
+fonts = (here / "fonts.css").read_text(encoding="utf-8") + "\n" + (here / "fonts-flyer.css").read_text(encoding="utf-8")
 geo = (here / "geo.js").read_text(encoding="utf-8")
 audio = base64.b64encode((root / "Promo.mp3").read_bytes()).decode()
 
