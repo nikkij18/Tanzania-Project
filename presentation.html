@@ -655,13 +655,12 @@ const packMini=(x,y,left)=>`<g transform="translate(${x} ${y})"><rect width="66"
 const kneelCG=(x,ax,ay,mood='calm')=>`
   <path d="M${x-120} 652 L${x+125} 652 Q${x+120} 560 ${x+62} 545 L${x-44} 545 Q${x-96} 568 ${x-120} 652Z" fill="url(#kanga)" stroke="${INK}" stroke-width="3"/>
   <path d="M${x-120} 652 L${x+125} 652" stroke="${INK}" stroke-width="3"/><ellipse cx="${x+118}" cy="650" rx="26" ry="9" fill="${INK}"/>
+  <path d="M${x-24} 440 Q${(x-24+ax)/2} ${ay+46} ${ax} ${ay}" fill="none" stroke="${G1}" stroke-width="22" stroke-linecap="round"/>
   <path d="M${x-44} 550 L${x+62} 550 L${x+50} 432 Q${x+8} 412 ${x-32} 432Z" fill="${G3}" stroke="${INK}" stroke-width="3"/>
   <path d="M${x-12} 428 L${x+9} 462 L${x+30} 428" fill="none" stroke="${INK}" stroke-width="3"/>
   ${adultHead(x+9,376,44,mood,-10)}
-  <path d="M${x-22} 448 Q${(x-22+ax)/2} ${ay+46} ${ax} ${ay}" fill="none" stroke="${G1}" stroke-width="22" stroke-linecap="round"/>
-  <path d="M${x-22} 448 Q${x-40} ${ay+40} ${x-52} ${ay+34}" fill="none" stroke="${G3}" stroke-width="30" stroke-linecap="round"/>
   <circle cx="${ax}" cy="${ay}" r="13" fill="${G1}"/>${spoonAt(ax-6,ay+2)}
-  <path d="M${x+44} 458 Q${x+70} 520 ${x+30} 540" fill="none" stroke="${G1}" stroke-width="20" stroke-linecap="round"/>${packMini(x-4,508,6)}`;
+  <path d="M${x+50} 440 Q${x+66} 500 ${x+34} 538" fill="none" stroke="${G1}" stroke-width="20" stroke-linecap="round"/>${packMini(x-4,508,6)}`;
 const room=`<svg viewBox="0 0 1840 760" width="1840" height="760">
   <path d="M0 8 L600 0 L1240 10 L1840 2 L1834 400 L1840 760 L0 760 L6 380Z" fill="${SH}"/>
   <rect x="0" y="600" width="1840" height="160" fill="${G4}" opacity=".7"/>
@@ -705,10 +704,10 @@ const playing=`<ellipse cx="520" cy="700" rx="70" ry="12" fill="${INK}" opacity=
   <circle cx="640" cy="388" r="36" fill="${SH}" stroke="${INK}" stroke-width="4"/><path d="M606 380 Q640 400 674 380 M640 352 Q628 388 640 424" fill="none" stroke="${INK}" stroke-width="3"/>
   <path d="M690 360 l30 -14 M694 392 l34 0 M688 420 l28 14" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
   <path d="M990 702 L1136 702 L1114 520 L1012 520Z" fill="url(#kanga)" stroke="${INK}" stroke-width="3"/><ellipse cx="1000" cy="704" rx="22" ry="8" fill="${INK}"/>
+  <path d="M1032 430 Q990 380 957 318" fill="none" stroke="${G1}" stroke-width="20" stroke-linecap="round"/><circle cx="957" cy="318" r="12" fill="${G1}"/>
   <path d="M1010 526 L1116 526 L1104 418 Q1062 400 1022 418Z" fill="${G3}" stroke="${INK}" stroke-width="3"/>
   ${adultHead(1064,368,42,'calm',-8)}
-  <path d="M1028 432 Q990 380 957 318" fill="none" stroke="${G1}" stroke-width="20" stroke-linecap="round"/><circle cx="957" cy="318" r="12" fill="${G1}"/><path d="M1028 432 Q1018 400 1016 384" fill="none" stroke="${G3}" stroke-width="28" stroke-linecap="round"/>
-  <path d="M1100 432 Q1126 490 1104 520" fill="none" stroke="${G1}" stroke-width="20" stroke-linecap="round"/>`;
+  <path d="M1104 426 Q1124 480 1106 520" fill="none" stroke="${G1}" stroke-width="20" stroke-linecap="round"/>`;
 piece('hm_D','home',RX,RY,1840,scene(playing),{h:760,cls:'flat'});
 piece('hm_pack','home',RX+960,RY+160,90,`<svg viewBox="-4 -4 74 50" width="90">${packMini(0,0,3)}</svg>`,{rot:-3});
 // E: days later, the fever is back
