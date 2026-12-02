@@ -96,9 +96,11 @@ body{user-select:none;-webkit-user-select:none;cursor:default}
 .ransom span{display:inline-block;padding:4px 14px 0;line-height:1;box-shadow:3px 4px 0 rgba(29,28,32,.25)}
 
 /* toc table */
-.tocrow{display:grid;grid-template-columns:240px 410px 370px 380px;column-gap:10px;font:28px/1.25 var(--typed);height:220px;border-top:3px solid var(--ink);padding-top:12px;box-sizing:border-box;background:var(--sheet)}
+.tocrow{display:grid;grid-template-columns:250px 440px 380px 380px;height:230px;font:27px/1.22 var(--typed)}
+.tocrow>div{padding:14px 16px;box-sizing:border-box;overflow:hidden}
 .tocrow .lvl{font:40px/1.05 var(--marker)}
-.tocrow .lvl small{display:block;font:28px/1.2 var(--typed);margin-top:8px}
+.tocrow .lvl small{display:block;font:26px/1.2 var(--typed);margin-top:8px}
+.tocrow .for{display:block;margin-top:8px;font:26px/1.15 var(--marker);background:var(--yel);padding:2px 8px;width:fit-content}
 
 /* radio cards */
 .rcard{height:100%;box-sizing:border-box;padding:30px 30px;background:var(--sheet);display:flex;flex-direction:column;gap:14px;outline:4px solid transparent}
@@ -727,18 +729,26 @@ piece('tl_foot','timeline',300,770,1320,`<div class="typed torn" style="text-ali
   <div style="margin-top:12px">now, 8 hours later, then morning and evening on days 2 and 3</div></div>`,{rot:.6});
 
 // ===== 2. THEORY OF CHANGE =====
-piece('toc_board','toc',60,30,1800,`<div class="sheet torn" style="height:1010px;box-sizing:border-box;padding:34px 40px">
-  <div style="display:flex;justify-content:space-between;align-items:baseline"><div class="cas" style="font-size:60px">Theory of change</div><div class="mk" style="font-size:36px">one schedule · three levels</div></div>
-  <div style="display:grid;grid-template-columns:240px 410px 370px 380px 290px;column-gap:10px;font:28px/1.2 var(--typed);margin-top:26px;border-bottom:5px solid ${INK};padding-bottom:10px;height:96px;align-items:end">
-   <div>Level of influence</div><div>Inputs, for which audience</div><div>Immediate outcomes / outputs</div><div>Outcomes</div><div>Impact</div></div></div>`,{h:1010});
-const tocRow=(lvl,a,cells)=>`<div class="tocrow"><div class="lvl">${lvl}<small>${a}</small></div>${cells.map(c=>`<div>${c}</div>`).join('')}</div>`;
-piece('row1','toc',100,262,1430,tocRow('Individual','Assignment 2',['Swahili radio spot on TK FM 88.5 &amp; Radio Ihsaan → caregivers of children under 15','Caregivers hear one call to action: know exactly when the next dose is due','Caregivers leave the shop knowing the next dose time, and ask for it']),{ink:1});
-piece('row2','toc',100,492,1430,tocRow('Community','Assignment 3',['MSETO Saa Sahihi: workshop, pledge, sun/moon card, peer champions → drug dispensers','Dispensers trained in the standard; 75% of participating facilities display or use the dosing card','80% of dispensers do every counseling step in mystery-client visits (+20 points from baseline)']),{ink:1});
-piece('row3','toc',100,722,1430,tocRow('Advocacy','Assignment 4',['Four asks to the Muheza CHMT; District Pharmacist as key ally','A meeting within 2 weeks; written endorsement, a named lead and a timeline before January','Standard checked in supervision visits; budget line in the next CCHP']),{ink:1});
-piece('impact','toc',1540,262,290,`<div style="background:${YEL};height:680px;box-sizing:border-box;padding:28px 22px;border-top:3px solid ${INK}">
-  <div class="ty" style="font-size:30px;line-height:1.25">On-time dosing among caregivers</div>
-  <div class="big" style="font-size:124px;margin-top:24px">34%</div><div class="mk" style="font-size:64px;line-height:1;margin:6px 0 0 60px">↓</div><div class="big" style="font-size:124px">50%</div>
-  <div class="ty" style="font-size:30px;margin-top:24px">within 12 months</div></div>`,{h:680});
+const TOC_COLS=[250,440,380,380,270], TOC_X0=40, TOC_HEAD_Y=118, TOC_ROW_Y=218, TOC_ROW_H=230;
+piece('toc_board','toc',60,30,1800,(()=>{const xs=[TOC_X0];TOC_COLS.forEach(w=>xs.push(xs[xs.length-1]+w));
+  const yb=TOC_ROW_Y+3*TOC_ROW_H, heads=['Level of Influence','Inputs (for which audience)','Immediate Outcomes/Outputs','Outcomes','Impact'];
+  return `<div class="sheet torn" style="height:1010px;position:relative">
+  <div style="position:absolute;left:40px;top:30px;right:40px;display:flex;justify-content:space-between;align-items:baseline"><div class="cas" style="font-size:58px">Theory of change</div><div class="mk" style="font-size:34px">one schedule · three levels</div></div>
+  <svg width="1800" height="1010" style="position:absolute;left:0;top:0" fill="none" stroke="${INK}">
+   <rect x="${xs[0]}" y="${TOC_HEAD_Y}" width="${xs[5]-xs[0]}" height="${yb-TOC_HEAD_Y}" stroke-width="4"/>
+   <line x1="${xs[0]}" y1="${TOC_ROW_Y}" x2="${xs[5]}" y2="${TOC_ROW_Y}" stroke-width="4"/>
+   ${[1,2].map(i=>`<line x1="${xs[0]}" y1="${TOC_ROW_Y+i*TOC_ROW_H}" x2="${xs[4]}" y2="${TOC_ROW_Y+i*TOC_ROW_H}" stroke-width="2.5"/>`).join('')}
+   ${xs.slice(1,5).map(x=>`<line x1="${x}" y1="${TOC_HEAD_Y}" x2="${x}" y2="${yb}" stroke-width="2.5"/>`).join('')}</svg>
+  ${heads.map((h,i)=>`<div style="position:absolute;left:${xs[i]+16}px;top:${TOC_HEAD_Y+10}px;width:${TOC_COLS[i]-30}px;font:28px/1.15 var(--typed);font-weight:bold">${h}</div>`).join('')}</div>`;})(),{h:1010});
+const tocRow=(lvl,a,input,aud,imm,out)=>`<div class="tocrow"><div class="lvl">${lvl}<small>${a}</small></div><div>${input}<span class="for">For: ${aud}</span></div><div>${imm}</div><div>${out}</div></div>`;
+piece('row1','toc',100,30+TOC_ROW_Y,1450,tocRow('Individual','Assignment 2','Swahili radio spot on TK FM 88.5 and Radio Ihsaan','caregivers of children under 15','Caregivers hear one call to action: know when the next dose is due','Caregivers ask for, and leave knowing, the next dose’s clock time'),{ink:1,cls:'flat'});
+piece('row2','toc',100,30+TOC_ROW_Y+TOC_ROW_H,1450,tocRow('Community','Assignment 3','MSETO Saa Sahihi: 2-hour workshop, pledge, sun/moon card, peer champions','drug dispensers','75% of participating facilities display or use the dosing card','80% of dispensers do every counseling step (+20 points from baseline)'),{ink:1,cls:'flat'});
+piece('row3','toc',100,30+TOC_ROW_Y+2*TOC_ROW_H,1450,tocRow('Advocacy','Assignment 4','Bilingual leaflet and a meeting with four asks','Muheza CHMT and the District Pharmacist','A meeting within 2 weeks; written endorsement before January','Standard checked in supervision visits; budget line in the next CCHP'),{ink:1,cls:'flat'});
+piece('impact','toc',1550,30+TOC_ROW_Y,270,`<div style="background:${YEL};height:${3*TOC_ROW_H}px;box-sizing:border-box;padding:24px 20px;border:4px solid ${INK}">
+  <div class="mk" style="font-size:30px;line-height:1.1">Shared by all three levels</div>
+  <div class="ty" style="font-size:28px;line-height:1.25;margin-top:16px">On-time dosing among caregivers</div>
+  <div class="big" style="font-size:104px;margin-top:18px">34%</div><div class="mk" style="font-size:60px;line-height:1;margin:4px 0 0 60px">↓</div><div class="big" style="font-size:104px">50%</div>
+  <div class="ty" style="font-size:28px;margin-top:14px">within 12 months</div></div>`,{h:3*230});
 
 // ===== 3. INDIVIDUAL =====
 piece('station','radio',90,50,0,`<div class="tag" style="font-size:34px;white-space:nowrap">TK FM 88.5 · Radio Ihsaan</div>`,{rot:-2});
