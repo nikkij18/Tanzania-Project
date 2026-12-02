@@ -313,11 +313,11 @@ const SECTIONS = [
   {n:5, name:'Advocacy',         who:'Jeffery Shi'},
   {n:6, name:'Close',            who:'Musinga Mbuvi'},
 ];
-// Radio spot card timing (seconds into Promo.mp3). Estimated from the audio's
-// loudness: the wedding (joy) runs to the hard cut to silence at ~33 s.
-// RELIEF is a guess; set it to the moment the narrator says "You jolt awake."
-const CUE_THREAT = 33.0;
-const CUE_RELIEF = 54.0;
+// Radio spot card timing (seconds into Promo Final.mp3). Estimated from the audio’s
+// loudness: short gaps at ~38.5 s (threat) and ~59.5 s (relief).
+// Both are estimates: adjust them to the exact moments in the recording.
+const CUE_THREAT = 38.5;
+const CUE_RELIEF = 59.5;
 // Kenya comparison (Marsh et al., 2004), as worded in the Assignment 4 brief and one-pager.
 const MARSH_FROM = '1%', MARSH_TO = '28%';
 
@@ -827,7 +827,7 @@ piece('impact','toc',1550,30+TOC_ROW_Y,270,`<div style="background:${YEL};height
 piece('station','radio',90,50,0,`<div class="tag" style="font-size:34px;white-space:nowrap">TK FM 88.5 · Radio Ihsaan</div>`,{rot:-2});
 piece('radio','radio',70,150,520,`<div class="cut" style="position:relative">${radioSVG()}
   <div id="playBtn" data-nonav style="left:79px;top:140px" title="Play / pause the radio spot"></div>
-  <div id="rtime" class="tag plain" style="position:absolute;left:300px;top:330px;font-size:36px;white-space:nowrap">▶ 1:15</div></div>`,{rot:-1});
+  <div id="rtime" class="tag plain" style="position:absolute;left:300px;top:330px;font-size:36px;white-space:nowrap">▶ 1:24</div></div>`,{rot:-1});
 piece('grandma','radio',30,560,230,`<div class="cut">${grandmother()}</div>`,{rot:-1});
 piece('cg_radio','radio',290,545,250,`<div class="cut">${caregiver()}</div>`,{rot:1.5});
 piece('rtitle','radio',650,50,1220,`<div class="typed torn"><div class="cas" style="font-size:52px;line-height:1.1">“The Future Wedding You Dream Of”</div>
@@ -1293,7 +1293,7 @@ playBtn.addEventListener('click',e=>{e.stopPropagation();if(spot.paused){spot.pl
 const rtime=document.getElementById('rtime'),rc=[1,2,3].map(i=>document.getElementById('rc'+i));let lastR='';
 function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function updateRadio(){
-  const d=isFinite(spot.duration)?spot.duration:74.5,t=spot.currentTime,playing=!spot.paused&&!spot.ended;
+  const d=isFinite(spot.duration)?spot.duration:83.8,t=spot.currentTime,playing=!spot.paused&&!spot.ended;
   const started=t>0.05;const ph=!started?-1:(t<CUE_THREAT?0:(t<CUE_RELIEF?1:2));
   const key=playing+'|'+ph+'|'+Math.round(d-t);if(key===lastR)return;lastR=key;
   rtime.textContent=(playing?'♪ ':'▶ ')+fmt(d-t)+(playing?' left':(started&&!spot.ended?' left · paused':''));

@@ -9,7 +9,7 @@ root = here.parent
 src = (here / "src.html").read_text(encoding="utf-8")
 fonts = (here / "fonts.css").read_text(encoding="utf-8") + "\n" + (here / "fonts-flyer.css").read_text(encoding="utf-8")
 geo = (here / "geo.js").read_text(encoding="utf-8")
-audio = base64.b64encode((root / "Promo.mp3").read_bytes()).decode()
+audio = base64.b64encode((root / "Promo Final.mp3").read_bytes()).decode()
 
 # Speaker notes are encrypted with the presenter passphrase; the page carries only ciphertext.
 notes, passf = here / "notes.json", here / ".presenter-pass"
