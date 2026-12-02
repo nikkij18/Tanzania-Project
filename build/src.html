@@ -194,6 +194,8 @@ body{user-select:none;-webkit-user-select:none;cursor:default}
 #vbar.show{display:block}
 #vtag{position:absolute;right:26px;top:22px;font:26px/1 var(--typed);background:var(--yel);padding:10px 16px;border:3px solid var(--ink);display:none}
 #vtag.show{display:block}
+#lvl{position:absolute;right:26px;bottom:20px;display:flex;align-items:center;gap:14px;background:var(--yel);border:4px solid var(--ink);padding:8px 20px 8px 14px;transform:rotate(1deg);filter:drop-shadow(4px 5px 0 rgba(29,28,32,.25));transition:opacity .3s}
+#lvl b{font:26px/1 var(--typed);background:var(--ink);color:var(--yel);padding:6px 10px}#lvl span{font:40px/1 var(--marker)}#lvl.off{opacity:0;pointer-events:none}
 #nts{position:absolute;left:22px;bottom:18px;font:24px/1 var(--typed);background:var(--sheet);padding:10px 16px;transform:rotate(-1deg);filter:drop-shadow(3px 4px 0 rgba(29,28,32,.2))}
 #simamaBtn{position:absolute;right:70px;bottom:80px;width:660px;height:400px;transform:rotate(-3deg);background:var(--yel);border:10px solid var(--ink);display:none;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;filter:drop-shadow(10px 14px 0 rgba(29,28,32,.25))}
 #simamaBtn.show{display:flex;animation:slap .33s steps(1,end) both;animation-delay:.9s}
@@ -267,6 +269,7 @@ body{user-select:none;-webkit-user-select:none;cursor:default}
   <div id="world"><svg id="globe"></svg><svg id="map" viewBox="0 0 6800 5000"></svg></div>
   <div id="hud">
     <div id="nts">Map not to scale · coastlines approximate</div>
+    <div id="lvl" class="off"><b></b><span></span></div>
     <div id="vbar"></div><div id="vtag">▶ video mode · space to pause</div>
     <div id="simamaBtn" data-nonav><div class="w">SIMAMA!</div><div class="s">(Stop!)</div><div class="h">class shouts → presenter clicks</div></div>
     <div id="freeze" data-nonav>
@@ -612,7 +615,7 @@ const SHOTS={
   toc:{x:2500,y:2500,z:.5}, radio:{x:3160,y:2160,z:1.6},
   shop:{x:3500,y:2190,z:1.6}, pins:{x:3240,y:2390,z:.85}, cycle:{x:3250,y:2400,z:.75}, targets:{x:3640,y:2330,z:1.25},
   council:{x:3320,y:2240,z:2.0}, flyer:{x:3700,y:2700,z:1.5}, close:{x:3250,y:2350,z:.62}, thanks:{x:3500,y:2900,z:.34},
-  refs:{x:5300,y:3400,z:.62},
+  refs:{x:5300,y:3400,z:.62}, assets:{x:2350,y:2350,z:.5},
 };
 for(const k in SHOTS) SHOTS[k]=clampCam(SHOTS[k]);
 
@@ -623,7 +626,7 @@ function piece(id,shot,x,y,w,html,o={}){PIECES.push({id,shot,x,y,w,html,rot:o.ro
 // ===== 1. INTRO =====
 piece('title','globe',40,90,1040,`<div class="card torn" style="padding:48px 56px">
   <div class="ty sm" style="letter-spacing:.04em">GLOH 2281 · Global Health Promotion · Final presentation</div>
-  <div class="cas" style="font-size:100px;line-height:1.02;margin:22px 0 14px">Feeling better<br><span class="swipe">isn’t finished.</span></div>
+  <div class="cas" style="font-size:100px;line-height:1.02;margin:22px 0 14px">Every dose,<br><span class="swipe">on time.</span></div>
   <div class="cas" style="font-size:36px;font-style:italic;line-height:1.3">Full-course malaria treatment adherence in Muheza District, Tanga Region, Tanzania</div>
   <div class="ty" style="font-size:26px;margin-top:26px;line-height:1.5;white-space:nowrap">${TEAM.join(' · ')}</div></div>`,{rot:-1.2});
 piece('cg_title','globe',1590,560,270,`<div class="cut">${caregiver()}</div>`,{rot:2});
@@ -647,6 +650,45 @@ const stat=(num,txt,extra='')=>`<div class="typed torn"><div class="big">${num}<
 piece('s376','muheza',40,650,560,`<div class="typed torn" style="background:${YEL}"><div class="big">37.6%</div><div style="margin-top:10px">of school-aged children (5–14) tested positive in three Muheza villages <span style="white-space:nowrap">(Challe et al., 2025)</span></div></div>`,{rot:1.2});
 piece('s60','muheza',40,330,480,stat('60%','of the study sample were children aged 0–15'),{rot:-2});
 piece('s85','muheza',50,330,470,stat('85%','of households live within 2.5 km of a health facility'),{rot:1.5});
+// ----- Regional background (2022 Census Tanga profile; TDHS-MIS 2022 final report)
+const ctag=(id,t)=>piece(id,'muheza',60,110,0,`<div class="tag" style="font:50px/1.1 var(--marker);white-space:nowrap">${t}</div>`,{rot:-2});
+const cite=t=>`<div class="cite" style="font-size:22px;margin-top:12px">${t}</div>`;
+ctag('bg_tag1','The district: who lives here');
+ctag('bg_tag2','Women and caregivers');
+ctag('bg_tag3','Rural vs urban: water and homes');
+piece('bg_pop','muheza',50,330,470,stat('238,260','people in Muheza District',cite('2022 Census (NBS &amp; OCGS, 2024)')),{rot:1.5});
+piece('bg_rural','muheza',40,650,560,`<div class="typed torn" style="background:${YEL}"><div class="big">82%</div><div style="margin-top:10px">live in rural areas, in villages rather than town</div>${cite('2022 Census (NBS &amp; OCGS, 2024)')}</div>`,{rot:-1.2});
+piece('bg_young','muheza',1430,330,450,`<div class="typed torn"><div style="margin-bottom:8px">A young region</div><div class="big" style="font-size:124px">41.8%</div><div>of Tanga Region’s people are under 15</div>
+  <div style="margin-top:18px">Median age <b class="an" style="font-size:44px">18.7</b></div><div style="margin-top:6px">Muheza household: <b class="an" style="font-size:44px">3.6</b> people</div>${cite('2022 Census (NBS &amp; OCGS, 2024)')}</div>`,{rot:1.5});
+piece('bg_fhh','muheza',50,330,470,stat('32%','of Muheza households are headed by women',cite('2022 Census (NBS &amp; OCGS, 2024)')),{rot:1.5});
+piece('bg_msg','muheza',40,640,560,`<div class="typed torn" style="background:${YEL}"><div class="big" style="font-size:96px;white-space:nowrap">16% <span style="font-size:52px">vs</span> 80%</div><div style="margin-top:10px">of women vs men in Tanga had heard the national malaria campaign slogan</div>${cite('TDHS-MIS 2022 (MoH et al., 2022)')}</div>`,{rot:-1.2});
+piece('bg_women','muheza',1430,330,450,`<div class="typed torn"><div style="margin-bottom:8px">Women in Muheza (15+)</div><div class="big" style="font-size:124px">87%</div><div>can read (men: 92%)</div>
+  <div class="big" style="font-size:124px;margin-top:12px">84%</div><div>own a mobile phone (men: 90%)</div>${cite('2022 Census (NBS &amp; OCGS, 2024)')}</div>`,{rot:1.5});
+piece('bg_well','muheza',50,300,470,stat('28%','of Muheza households use unprotected wells, springs or surface water',cite('2022 Census (NBS &amp; OCGS, 2024)')),{rot:1.5});
+piece('bg_water','muheza',40,700,560,`<div class="typed torn" style="background:${YEL}"><div>Improved drinking water, Tanga Region</div><div style="display:flex;gap:34px;margin-top:6px"><div><div class="big" style="font-size:100px">52%</div><div>rural</div></div><div><div class="big" style="font-size:100px">90%</div><div>urban</div></div></div>${cite('2022 Census (NBS &amp; OCGS, 2024)')}</div>`,{rot:-1.2});
+piece('bg_house','muheza',1430,330,450,`<div class="typed torn"><div style="margin-bottom:8px">Improved houses, Tanga Region</div><div class="big" style="font-size:112px">44%</div><div>rural</div><div class="big" style="font-size:112px;margin-top:8px">84%</div><div>urban</div>${cite('2022 Census (NBS &amp; OCGS, 2024)')}
+  <div style="margin-top:16px;border-top:3px dashed ${INK};padding-top:12px"><b class="an" style="font-size:44px">63%</b> of children under 5 in Tanga slept under a treated net</div>${cite('TDHS-MIS 2022 (MoH et al., 2022)')}</div>`,{rot:1.5});
+
+// ----- Assets: what Muheza already has
+const AS=[['85%','of households live within 2.5 km of a health facility, and private drug shops sell MSETO across the district','Sangha, 2025'],
+  ['87–98%','of drug-shop dispensers already know dose 2 comes 8 hours after dose 1','Bruxvoort et al., 2014'],
+  ['90%','of women in Tanga say malaria medicine (ACT) is available at their nearest facility or pharmacy','MoH et al., 2022'],
+  ['87%','of Muheza adults own a mobile phone, and Swahili stations TK FM 88.5 and Radio Ihsaan reach the district','NBS &amp; OCGS, 2024'],
+  ['CHWs','already serve Muheza’s villages. Room to grow: only 10.5% of Tanga women had a health-worker visit about malaria in the past 6 months','Sangha, 2025; MoH et al., 2022'],
+  ['Families','help: in the Muheza survey, larger households showed better adherence','Sangha, 2025']];
+piece('as_board','assets',60,40,1800,`<div class="sheet torn" style="padding:44px 56px 50px"><div style="display:flex;justify-content:space-between;align-items:baseline">
+  <div class="cas" style="font-size:66px;line-height:1">What Muheza already has</div><div class="mk" style="font-size:34px">Strengths and networks we build on</div></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px 40px;margin-top:34px">${AS.map(([n,t,c],i)=>`<div style="border-top:5px solid ${INK};padding-top:16px">
+    <div class="big" style="font-size:${n.length>6?78:96}px;${i%2?'':`background:${YEL};display:inline-block;padding:0 12px`}">${n}</div>
+    <div style="font:29px/1.32 var(--typed);margin-top:12px">${t}</div><div class="cite" style="font-size:22px;margin-top:8px">(${c})</div></div>`).join('')}</div></div>`,{rot:-.4});
+
+// ----- Audience + behavior change badge for each intervention
+const audBadge=(who,change)=>`<div class="typed torn" style="padding:24px 32px"><div style="display:grid;grid-template-columns:200px 1fr;gap:16px 24px;align-items:start">
+  <div class="mk" style="font-size:32px;line-height:1.05;background:${YEL};padding:6px 12px">Audience</div><div style="font-size:30px;line-height:1.3">${who}</div>
+  <div class="mk" style="font-size:32px;line-height:1.05;background:${YEL};padding:6px 12px">Behavior change</div><div style="font-size:30px;line-height:1.3">${change}</div></div></div>`;
+piece('aud_radio','radio',650,300,1220,audBadge('Caregivers of children under 15 in Muheza, mostly mothers and grandmothers.','From “finish the pack” to “each dose at its clock time.” Before leaving the shop, ask when the next dose is due, then give it at that time.'),{rot:.6});
+piece('aud_shop','shop',800,730,1060,audBadge('Drug dispensers at ADDOs, medical stores and health facilities in Muheza.','From each shop’s own instructions to one standard: 4 counseling steps and a filled-in dosing card with every sale.'),{rot:-.5});
+piece('aud_council','council',890,300,980,audBadge('The Muheza Council Health Management Team (CHMT), through the District Pharmacist.','From no shared standard to an official one: endorse it in writing, check it in supervision visits, and fund it in the next CCHP.'),{rot:.6});
 piece('s104','muheza',1430,330,450,`<div class="typed torn"><div style="margin-bottom:8px">Malaria, children 6 months – 5 years</div>
   <div class="big" style="font-size:124px">10.4%</div><div>rural</div><div class="big" style="font-size:124px;margin-top:12px">0.7%</div><div>urban</div><div class="cite" style="margin-top:10px">2022 TDHS-MIS (Ministry of Health et al., 2023)</div></div>`,{rot:-1.5});
 
@@ -846,8 +888,8 @@ piece('tagline','radio',650,820,1220,`<div class="tag" style="font:44px/1.2 var(
 piece('disp','shop',30,330,690,`<div class="cut">${dispenser()}</div>`,{rot:-.8});
 piece('sh_title','shop',760,40,1110,`<div class="typed torn"><div class="cas" style="font-size:72px;line-height:1">MSETO Saa Sahihi</div>
   <div style="margin-top:10px">“MSETO on Time”: a network of drug dispensers who write one counseling standard together</div></div>`,{rot:.5});
-piece('slogan','shop',790,320,900,`<div class="tag"><div style="font:64px/1.05 var(--marker)">Ratiba moja, kila duka</div><div style="margin-top:6px">One schedule, every shop</div></div>`,{rot:-2});
-piece('theory','shop',800,560,1060,`<div class="typed torn"><b>Positive Deviance</b> finds the Muheza dispensers already counseling well. <b>Diffusion of Innovations</b> spreads their way through the network. <span class="swipe">Perceived norms</span>: “this is how we do it here.”</div>`,{rot:1});
+piece('slogan','shop',790,290,900,`<div class="tag"><div style="font:64px/1.05 var(--marker)">Ratiba moja, kila duka</div><div style="margin-top:6px">One schedule, every shop</div></div>`,{rot:-2});
+piece('theory','shop',800,510,1060,`<div class="typed torn"><b>Positive Deviance</b> finds the Muheza dispensers already counseling well. <b>Diffusion of Innovations</b> spreads their way through the network. <span class="swipe">Perceived norms</span>: “this is how we do it here.”</div>`,{rot:1});
 const STEPS=[['Say the same schedule','0, 8, 24, 36, 48, 60 hours'],['Write the next dose’s clock time','on the card, every time'],['Teach-back','the caregiver says the schedule back'],['Vomited dose?','give the rule from the national guidelines']];
 STEPS.forEach((s,i)=>piece('step'+(i+1),'shop',760,290+i*182,1110,`<div class="step torn"><div class="num">${i+1}</div><div class="txt"><b>${s[0]}</b>${s[1]}</div></div>`,{rot:[-1,.8,-.6,1][i],h:160}));
 piece('dcard','shop',470,800,300,`<div class="sheet torn" style="padding:16px 18px"><svg viewBox="0 0 280 150" width="100%">
@@ -1049,8 +1091,10 @@ const REFS=[
  'Marsh, V. M., Mutemi, W. M., Willetts, A., Bayah, K., Were, S., Ross, A., &amp; Marsh, K. (2004). Improving malaria home treatment by training drug retailers in rural Kenya. <i>Tropical Medicine &amp; International Health, 9</i>(4), 451–460. https://doi.org/10.1111/j.1365-3156.2004.01223.x',
  'Ministry of Health, Community Development, Gender, Elderly and Children. (2020). <i>National guidelines for malaria diagnosis, treatment and preventive therapies</i>. National Malaria Control Programme. https://www.moh.go.tz/storage/app/uploads/public/663/c8f/ceb/663c8fceb418d132695047.pdf',
  'Ministry of Health, Community Development, Gender, Elderly and Children. (2021). <i>Report on the data use assessment for district health profiles</i>. United Republic of Tanzania. https://media.path.org/documents/District_Health_Profile_Assessment_Report_October_2021.pdf',
+ 'Ministry of Health [Tanzania Mainland], Ministry of Health [Zanzibar], National Bureau of Statistics, Office of the Chief Government Statistician, &amp; ICF. (2022). <i>Tanzania Demographic and Health Survey and Malaria Indicator Survey 2022: Final report</i>. MoH, NBS, OCGS, and ICF. https://dhsprogram.com/pubs/pdf/FR382/FR382.pdf',
  'Ministry of Health [Tanzania Mainland], Ministry of Health [Zanzibar], National Bureau of Statistics, Office of the Chief Government Statistician, &amp; ICF. (2023). <i>Tanzania Demographic and Health Survey and Malaria Indicator Survey 2022: Key indicators report</i>. https://www.nbs.go.tz/nbs/takwimu/dhs/2022-TDHS-MIS-Key-Indicators-Report.pdf',
  'National Bureau of Statistics. (2022). <i>The 2022 population and housing census: Administrative units population distribution report, Tanzania Mainland</i> (Vol. 1B). Ministry of Finance and Planning. https://www.nbs.go.tz/nbs/takwimu/Census2022/Administrative_units_Population_Distribution_Report_Tanzania_Mainland_volume1b.pdf',
+ 'National Bureau of Statistics &amp; Office of the Chief Government Statistician. (2024). <i>The 2022 population and housing census: Tanga Region basic demographic and socio-economic profile report</i>. Ministry of Finance and Planning. https://www.nbs.go.tz/uploads/statistics/documents/en-1738323320-04.%20Tanga%20Region%20Socio-Economic%20Profile.pdf',
  'National Cancer Institute. (2004). <i>Making health communication programs work</i>. U.S. Department of Health and Human Services, National Institutes of Health.',
  'Pascale, R. T., Sternin, J., &amp; Sternin, M. (2010). <i>The power of positive deviance: How unlikely innovators solve the world’s toughest problems</i>. Harvard Business Press.',
  'Renggli, S., Mayumana, I., Mboya, D., Charles, C., Maeda, J., Mshana, C., Kessy, F., Tediosi, F., Pfeiffer, C., Schulze, A., Aerts, A., &amp; Lengeler, C. (2018). Towards improved health service quality in Tanzania: An approach to increase efficiency and effectiveness of routine supportive supervision. <i>PLOS ONE, 13</i>(9), e0202735. https://doi.org/10.1371/journal.pone.0202735',
@@ -1063,7 +1107,7 @@ const REFS=[
  'Zage, Z. (2024, March 4). An overview of the media landscape in Tanzania. <i>Jamlab</i>. https://jamlab.africa/an-overview-of-the-media-landscape-in-tanzania/',
  'Zurovac, D., Sudoi, R. K., Akhwale, W. S., Ndiritu, M., Hamer, D. H., Rowe, A. K., &amp; Snow, R. W. (2011). The effect of mobile phone text-message reminders on Kenyan health workers’ adherence to malaria treatment guidelines: A cluster randomised trial. <i>The Lancet, 378</i>(9793), 795–803. https://doi.org/10.1016/S0140-6736(11)60783-6',
 ];
-const REF_SPLIT=[0,11,22,REFS.length]; // 33 references
+const REF_SPLIT=[0,12,23,REFS.length]; // 35 references
 for(let k=0;k<3;k++)piece('refs'+(k+1),'refs',40,24,1840,`<div class="sheet torn" style="height:1032px;box-sizing:border-box;padding:30px 44px">
   <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px"><div class="cas" style="font-size:48px">References</div><div class="ty" style="font-size:26px">${k+1} of 3 · Assignments 2–4</div></div>
   <div style="columns:2;column-gap:56px;font:22.5px/1.3 var(--caslon)">${REFS.slice(REF_SPLIT[k],REF_SPLIT[k+1]).map(r=>`<p style="margin:0 0 13px;padding-left:34px;text-indent:-34px;break-inside:avoid;overflow-wrap:anywhere">${r}</p>`).join('')}</div></div>`,{h:1032});
@@ -1077,6 +1121,9 @@ const BEATS=[
  B(1,'tz',['tz_tag'],15,``,'Zoom to Tanzania'),
  B(1,'tanga',['t_tag'],10,``,'Zoom to Tanga Region'),
  B(1,'muheza',['m_tag'],10,``,'Muheza painted yellow',{paint:1}),
+ B(1,'muheza',['m_tag','bg_tag1','bg_pop','bg_rural','bg_young'],30,``,'Background: who lives in Muheza'),
+ B(1,'muheza',['m_tag','bg_tag2','bg_fhh','bg_msg','bg_women'],35,``,'Background: women and caregivers'),
+ B(1,'muheza',['m_tag','bg_tag3','bg_well','bg_water','bg_house'],35,``,'Background: rural vs urban, water and homes'),
  B(1,'muheza',['m_tag','mal_tag','s104','s60','s376'],35,``,'Malaria in Muheza’s children'),
  B(1,'muheza',['m_tag','med_tag','t_mseto','s85'],30,``,'The medicine: MSETO'),
  B(1,'ransom',['r99','r34','rvs','c99','c34','rsrc'],25,``,'99% vs 34%'),
@@ -1089,15 +1136,17 @@ const BEATS=[
  B(1,'home',['hm_room', 'hm_trk', 'hm_sun', 'hm_E', 'hm_pack', 'hm_ring', 'hm_left', 'hc_E', 'hk0', 'hl1', 'hl2', 'hl3', 'hl4', 'hl5', 'hm_moral'],15,``,'Story: the fever comes back'),
  B(1,'timeline',['tl_title','tl_line','tl_foot'],15,``,'Six-dose timeline'),
 
+ B(2,'assets',['as_board'],45,``,'Assets: what Muheza already has'),
  B(2,'toc',['toc_board'],30,``,'Theory of change board'),
  B(2,'toc',['toc_board','row1'],40,``,'Row 1: Individual'),
  B(2,'toc',['toc_board','row1','row2'],45,``,'Row 2: Community'),
  B(2,'toc',['toc_board','row1','row2','row3'],35,``,'Row 3: Advocacy'),
  B(2,'toc',['toc_board','row1','row2','row3','impact'],30,``,'Impact highlighted'),
 
+ B(3,'radio',['station','radio','grandma','cg_radio','rtitle','aud_radio'],25,``,'Radio: audience and behavior change'),
  B(3,'radio',['station','radio','grandma','cg_radio','rtitle','card1','card2','card3','tagline'],170,``,'Radio spot (click play)',{radio:1}),
 
- B(4,'shop',['disp','sh_title','slogan','theory'],40,``,'Drug shop counter'),
+ B(4,'shop',['disp','sh_title','slogan','theory','aud_shop'],45,``,'Drug shop counter'),
  B(4,'shop',['disp','sh_title','step1'],20,``,'Step 1'),
  B(4,'shop',['disp','sh_title','step1','step2','dcard'],20,``,'Step 2 + dosing card'),
  B(4,'shop',['disp','sh_title','step1','step2','dcard','step3'],20,``,'Step 3'),
@@ -1107,7 +1156,7 @@ const BEATS=[
  B(4,'cycle',['route','stopA','stopB','stopC','stopD','cyc_c'],45,``,'12-month cycle'),
  B(4,'targets',['tg_title','tg80','tg75','tg_k'],50,``,'Two targets'),
 
- B(5,'council',['bldg','official','cn_title'],30,``,'District council'),
+ B(5,'council',['bldg','official','cn_title','aud_council'],35,``,'District council'),
  B(5,'council',['bldg','official','cn_title','ask1'],15,``,'Ask 1: Endorse'),
  B(5,'council',['bldg','official','cn_title','ask1','ask2'],15,``,'Ask 2: Designate'),
  B(5,'council',['bldg','official','cn_title','ask1','ask2','ask3'],15,``,'Ask 3: Co-host'),
@@ -1125,8 +1174,8 @@ const BEATS=[
 // Who speaks each beat, split so each presenter has about 4½–5 minutes (radio audio counts toward Musinga).
 const SPEAKER_BY_TITLE=[
   ['Title card over the world','Six-dose timeline','Nikki Jiang'],
-  ['Six-dose timeline','Radio spot (click play)','Jeffery Shi'],
-  ['Radio spot (click play)','Step 1','Musinga Mbuvi'],
+  ['Six-dose timeline','Radio: audience and behavior change','Jeffery Shi'],
+  ['Radio: audience and behavior change','Step 1','Musinga Mbuvi'],
   ['Step 1','Forum theater: read the script','Jeffery Shi'],
   ['Forum theater: read the script','Role-play: 60-second pitch','Joseph Kanjiramkuzhey'],
   ['Role-play: 60-second pitch','All three levels connected','Musinga Mbuvi'],
@@ -1242,6 +1291,8 @@ function go(n,animate=true){
   for(const[id,shot]of[['paintTZ','africa'],['paintTanga','tz']]){const e=document.getElementById(id),on=b.shot===shot;
     e.classList.remove('sweep');if(on&&animate&&moved){void e.getBoundingClientRect();e.classList.add('sweep');}e.classList.toggle('show',on);}
   try{history.replaceState(null,'','#b='+n);}catch(e){}
+  {const L={3:['Intervention 1 of 3','Individual level'],4:['Intervention 2 of 3','Community level'],5:['Intervention 3 of 3','Advocacy level']}[b.sec],e=document.getElementById('lvl');
+   e.classList.toggle('off',!L);if(L){e.children[0].textContent=L[0];e.children[1].textContent=L[1];}}
   renderNotes();
   ckey.classList.toggle('away',n!==0);mtog.classList.toggle('away',n!==0);
   if(mode==='video')vSchedule();
