@@ -698,7 +698,7 @@ const kidHead=(cx,cy,r,mood,a0=190,a1=350)=>`<circle cx="${cx}" cy="${cy}" r="${
 const spoonAt=(x,y)=>`<line x1="${x}" y1="${y}" x2="${x-44}" y2="${y+6}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><ellipse cx="${x-50}" cy="${y+7}" rx="14" ry="8" fill="${G4}" stroke="${INK}" stroke-width="3"/>`;
 const packMini=(x,y,left)=>`<g transform="translate(${x} ${y})"><rect width="66" height="42" rx="6" fill="${SH}" stroke="${INK}" stroke-width="3"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${13+(i%3)*20}" cy="${12+Math.floor(i/3)*18}" r="6.5" fill="${i<6-left?'none':YEL}" stroke="${INK}" stroke-width="2" ${i<6-left?'stroke-dasharray="3 2"':''}/>`).join('')}</g>`;
 // caregiver kneeling, facing left, arm reaching to (ax,ay)
-const kneelCG=(x,ax,ay,mood='calm')=>`
+const kneelCG=(x,ax,ay,mood='calm',left=6)=>`
   <path d="M${x-120} 652 L${x+125} 652 Q${x+120} 560 ${x+62} 545 L${x-44} 545 Q${x-96} 568 ${x-120} 652Z" fill="url(#kanga)" stroke="${INK}" stroke-width="3"/>
   <path d="M${x-120} 652 L${x+125} 652" stroke="${INK}" stroke-width="3"/><ellipse cx="${x+118}" cy="650" rx="26" ry="9" fill="${INK}"/>
   <path d="M${x-24} 440 Q${(x-24+ax)/2} ${ay+46} ${ax} ${ay}" fill="none" stroke="${G1}" stroke-width="22" stroke-linecap="round"/>
@@ -706,7 +706,7 @@ const kneelCG=(x,ax,ay,mood='calm')=>`
   <path d="M${x-12} 428 L${x+9} 462 L${x+30} 428" fill="none" stroke="${INK}" stroke-width="3"/>
   ${adultHead(x+9,376,44,mood,-10)}
   <circle cx="${ax}" cy="${ay}" r="13" fill="${G1}"/>${spoonAt(ax-6,ay+2)}
-  <path d="M${x+50} 440 Q${x+66} 500 ${x+34} 538" fill="none" stroke="${G1}" stroke-width="20" stroke-linecap="round"/>${packMini(x-4,508,6)}`;
+  <path d="M${x+50} 440 Q${x+66} 500 ${x+34} 538" fill="none" stroke="${G1}" stroke-width="20" stroke-linecap="round"/>${packMini(x-4,508,left)}`;
 const room=`<svg viewBox="0 0 1840 760" width="1840" height="760">
   <path d="M0 8 L600 0 L1240 10 L1840 2 L1834 400 L1840 760 L0 760 L6 380Z" fill="${SH}"/>
   <rect x="0" y="600" width="1840" height="160" fill="${G4}" opacity=".7"/>
@@ -734,13 +734,14 @@ const sickLying=`<ellipse cx="806" cy="604" rx="66" ry="20" fill="${SH}" stroke=
   <path d="M700 586 Q672 600 640 606" fill="none" stroke="${G1}" stroke-width="17" stroke-linecap="round"/>
   ${kidHead(790,566,42,'sick',-75,100)}${heatL(752,500)}${drop(836,538)}${drop(746,548)}`;
 piece('hm_A','home',RX,RY,1840,scene(sickLying+kneelCG(1010,820,548)),{h:760,cls:'flat'});
+piece('hm_A0','home',RX,RY,1840,scene(sickLying),{h:760,cls:'flat'});
 // C: sitting up, better
 const sitting=`<path d="M420 640 Q426 588 520 584 L690 590 L700 640Z" fill="url(#kanga2)" stroke="${INK}" stroke-width="3"/>
   <path d="M640 600 L748 600 L736 494 Q694 474 652 494Z" fill="url(#kangaY)" stroke="${INK}" stroke-width="3"/>
   <path d="M736 520 Q770 530 780 506" fill="none" stroke="${G1}" stroke-width="16" stroke-linecap="round"/>
   <path d="M652 520 Q620 556 640 584" fill="none" stroke="${G1}" stroke-width="16" stroke-linecap="round"/>
   ${kidHead(694,446,42,'calm')}`;
-piece('hm_C','home',RX,RY,1840,scene(sitting+kneelCG(1010,800,452)),{h:760,cls:'flat'});
+piece('hm_C','home',RX,RY,1840,scene(sitting+kneelCG(1010,800,452,'calm',5)),{h:760,cls:'flat'});
 // D: playing, caregiver puts the pack on the shelf
 const playing=`<ellipse cx="520" cy="700" rx="70" ry="12" fill="${INK}" opacity=".25"/>
   <path d="M506 612 L478 690 M540 612 L572 682" fill="none" stroke="${G1}" stroke-width="17" stroke-linecap="round"/><ellipse cx="472" cy="694" rx="18" ry="8" fill="${INK}"/><ellipse cx="580" cy="686" rx="18" ry="8" fill="${INK}"/>
@@ -755,7 +756,7 @@ const playing=`<ellipse cx="520" cy="700" rx="70" ry="12" fill="${INK}" opacity=
   ${adultHead(1064,368,42,'calm',-8)}
   <path d="M1104 426 Q1124 480 1106 520" fill="none" stroke="${G1}" stroke-width="20" stroke-linecap="round"/>`;
 piece('hm_D','home',RX,RY,1840,scene(playing),{h:760,cls:'flat'});
-piece('hm_pack','home',RX+960,RY+160,90,`<svg viewBox="-4 -4 74 50" width="90">${packMini(0,0,3)}</svg>`,{rot:-3});
+piece('hm_pack','home',RX+960,RY+160,90,`<svg viewBox="-4 -4 74 50" width="90">${packMini(0,0,0)}</svg>`,{rot:-3});
 // E: days later, the fever is back
 const sickAgain=`<path d="M500 652 L880 652 Q868 560 792 545 L650 545 Q560 570 500 652Z" fill="url(#kanga)" stroke="${INK}" stroke-width="3"/>
   <path d="M652 552 L768 552 L756 432 Q712 412 668 432Z" fill="${G3}" stroke="${INK}" stroke-width="3"/>
@@ -767,15 +768,15 @@ const sickAgain=`<path d="M500 652 L880 652 Q868 560 792 545 L650 545 Q560 570 5
   <path d="M668 450 Q640 520 690 586" fill="none" stroke="${G1}" stroke-width="20" stroke-linecap="round"/>`;
 piece('hm_E','home',RX,RY,1840,scene(sickAgain),{h:760,cls:'flat'});
 piece('hm_ring','home',RX,RY,1840,`<svg viewBox="0 0 1840 760" width="1840" height="760"><path class="draw" style="--dd:.6s;--dur:.7s" pathLength="1" d="M930 196 C 930 150, 1060 140, 1066 186 C 1072 232, 950 242, 926 206" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/></svg>`,{h:760,cls:'flat'});
-piece('hm_left','home',890,300,470,`<div style="background:${YEL};font:44px/1.05 var(--marker);padding:14px 22px;border:5px solid ${INK}">↑ 3 doses left in the pack</div>`,{rot:-2});
+piece('hm_left','home',890,300,470,`<div style="background:${YEL};font:44px/1.05 var(--marker);padding:14px 22px;border:5px solid ${INK}">↑ empty: all 6 doses taken</div>`,{rot:-2});
 // captions
 const cap=(t,s)=>`<div class="typed torn" style="padding:22px 30px"><div style="font-size:30px">${t}</div><div class="mk" style="font-size:52px;line-height:1.08;margin-top:6px">${s}</div></div>`;
-piece('hc_A','home',90,70,720,cap('Day 1 · now','Fever. Dose 1.'),{rot:-1.5});
-piece('hc_B','home',90,70,720,cap('Day 1 · 8 hours later','Dose 2, on time.'),{rot:1});
-piece('hc_C','home',90,70,720,cap('Day 2 · morning','She feels better. Dose 3.'),{rot:-1});
-piece('hc_D','home',90,70,720,cap('Day 2 · evening','“She’s fine now.” The pack goes on the shelf.'),{rot:1.2});
+piece('hc_A','home',90,70,720,cap('Day 1 · 4 p.m.','Fever. Dose 1.'),{rot:-1.5});
+piece('hc_B','home',90,70,720,cap('Day 1 · midnight','Dose 2 is due. Everyone is asleep.'),{rot:1});
+piece('hc_C','home',90,70,720,cap('Day 2 · morning','She feels better. Dose 2, 8 hours late.'),{rot:-1});
+piece('hc_D','home',90,70,720,cap('Days 2 to 4','“Twice a day,” morning and evening. Every dose late.'),{rot:1.2});
 piece('hc_E','home',90,70,720,cap('Days later','The fever is back.'),{rot:-1.5});
-piece('hm_moral','home',1010,640,850,`<div class="tag plain" style="font:44px/1.12 var(--marker)">Feeling better isn’t finished. All 6 doses, each on time.</div>`,{rot:-1});
+piece('hm_moral','home',1010,640,850,`<div class="tag plain" style="font:44px/1.12 var(--marker)">Finishing isn’t enough. All 6 doses, each on time.</div>`,{rot:-1});
 // dose tracker
 const TK_X=i=>460+i*244, TK_I=['clock','clock8','sun','moon','sun','moon'], TK_H=[0,8,24,36,48,60];
 piece('hm_trk','home',RX,800,1840,`<div class="sheet torn"><svg viewBox="0 0 1840 250" width="1840" height="250">
@@ -784,8 +785,10 @@ piece('hm_trk','home',RX,800,1840,`<div class="sheet torn"><svg viewBox="0 0 184
   ${TK_H.map((h,i)=>`<circle cx="${TK_X(i)}" cy="100" r="60" fill="${BD}" stroke="${INK}" stroke-width="4"/><g transform="translate(${TK_X(i)-49} 51) scale(.7)" opacity=".55">${stampSVG(TK_I[i])}</g>
     <text x="${TK_X(i)}" y="215" text-anchor="middle" font-family="Permanent Marker, cursive" font-size="40" fill="${INK}">${h} h</text>`).join('')}</svg></div>`,{h:250});
 [0,1,2].forEach(i=>piece('hk'+i,'home',RX+TK_X(i)-64,800+36,128,`<svg viewBox="0 0 128 128" width="128"><circle cx="64" cy="64" r="60" fill="${YEL}" stroke="${INK}" stroke-width="5"/><path d="M30 66 L54 92 L100 34" fill="none" stroke="${INK}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg>`,{rot:[-4,3,-2][i]}));
-piece('hm_skip','home',RX+TK_X(3)-70,800+30,TK_X(5)-TK_X(3)+140,`<svg viewBox="0 0 628 140" width="628">${[0,1,2].map(j=>`<path d="M${70+j*244-40} 30 L${70+j*244+40} 110 M${70+j*244+40} 30 L${70+j*244-40} 110" stroke="${INK}" stroke-width="14" stroke-linecap="round"/>`).join('')}</svg>`,{h:140,cls:'flat'});
-piece('hm_skiptag','home',RX+TK_X(3)-30,770,0,`<div class="tag plain" style="font:34px/1 var(--marker);white-space:nowrap;padding:8px 18px">never taken</div>`,{rot:-2});
+[1,2,3,4,5].forEach(i=>piece('hl'+i,'home',RX+TK_X(i)-64,800+36,128,`<svg viewBox="0 0 128 128" width="128"><circle cx="64" cy="64" r="60" fill="${SH}" stroke="${INK}" stroke-width="5"/><path d="M30 66 L54 92 L100 34" fill="none" stroke="${INK}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg>`,{rot:[0,3,-2,4,-3,2][i]}));
+piece('hm_due','home',RX+TK_X(1)-50,770,0,`<div class="tag plain" style="font:34px/1 var(--marker);white-space:nowrap;padding:8px 18px">due now</div>`,{rot:-2});
+piece('hm_late1','home',RX+TK_X(1)-50,770,0,`<div class="tag plain" style="font:34px/1 var(--marker);white-space:nowrap;padding:8px 18px">8 h late</div>`,{rot:-2});
+piece('hm_lateall','home',RX+TK_X(3)-60,770,0,`<div class="tag plain" style="font:34px/1 var(--marker);white-space:nowrap;padding:8px 18px">all taken · each 4 to 8 hours late</div>`,{rot:-1.5});
 
 piece('tl_title','timeline',110,70,0,`<div class="tag" style="font:50px/1.1 var(--marker);white-space:nowrap">The correct schedule: 6 doses over 3 days</div>`,{rot:-1.5});
 piece('tl_line','timeline',0,0,1920,(()=>{
@@ -1080,10 +1083,10 @@ const BEATS=[
  B(1,'quote',['q_note','q_disp','q_why'],35,``,'Focus group quote'),
  B(1,'quote',['q_note','q_disp','q_know'],15,``,'Dispensers know, patients aren’t told'),
  B(1,'home',['hm_room', 'hm_trk', 'hm_sun', 'hm_A', 'hc_A', 'hk0'],10,``,'Story: dose 1'),
- B(1,'home',['hm_room', 'hm_trk', 'hm_night', 'hm_A', 'hc_B', 'hk0', 'hk1'],8,``,'Story: dose 2'),
- B(1,'home',['hm_room', 'hm_trk', 'hm_sun', 'hm_C', 'hc_C', 'hk0', 'hk1', 'hk2'],10,``,'Story: dose 3, feeling better'),
- B(1,'home',['hm_room', 'hm_trk', 'hm_night', 'hm_D', 'hm_pack', 'hc_D', 'hk0', 'hk1', 'hk2', 'hm_skip', 'hm_skiptag'],12,``,'Story: the pack goes on the shelf'),
- B(1,'home',['hm_room', 'hm_trk', 'hm_sun', 'hm_E', 'hm_pack', 'hm_ring', 'hm_left', 'hc_E', 'hk0', 'hk1', 'hk2', 'hm_skip', 'hm_moral'],15,``,'Story: the fever comes back'),
+ B(1,'home',['hm_room', 'hm_trk', 'hm_night', 'hm_A0', 'hc_B', 'hk0', 'hm_due'],8,``,'Story: dose 2 is due'),
+ B(1,'home',['hm_room', 'hm_trk', 'hm_sun', 'hm_C', 'hc_C', 'hk0', 'hl1', 'hm_late1'],10,``,'Story: dose 2, late'),
+ B(1,'home',['hm_room', 'hm_trk', 'hm_night', 'hm_D', 'hm_pack', 'hc_D', 'hk0', 'hl1', 'hl2', 'hl3', 'hl4', 'hl5', 'hm_lateall'],12,``,'Story: every dose late'),
+ B(1,'home',['hm_room', 'hm_trk', 'hm_sun', 'hm_E', 'hm_pack', 'hm_ring', 'hm_left', 'hc_E', 'hk0', 'hl1', 'hl2', 'hl3', 'hl4', 'hl5', 'hm_moral'],15,``,'Story: the fever comes back'),
  B(1,'timeline',['tl_title','tl_line','tl_foot'],15,``,'Six-dose timeline'),
 
  B(2,'toc',['toc_board'],30,``,'Theory of change board'),
@@ -1141,7 +1144,7 @@ const layers={};
 for(const k in SHOTS){const s=SHOTS[k];const L=document.createElement('div');L.className='layer';
   L.style.left=(s.x-960/s.z)+'px';L.style.top=(s.y-540/s.z)+'px';L.style.transform=`scale(${1/s.z})`;world.appendChild(L);layers[k]=L;}
 // Only pieces with people in them 'boil' (jitter); everything else holds still.
-const PEOPLE=new Set(['cg_title','q_disp','grandma','cg_radio','disp','ft_disp','ft_cg','rp_official','official','k_cg','k_disp','hm_A','hm_C','hm_D','hm_E']);
+const PEOPLE=new Set(['cg_title','q_disp','grandma','cg_radio','disp','ft_disp','ft_cg','rp_official','official','k_cg','k_disp','hm_A','hm_A0','hm_C','hm_D','hm_E']);
 const rnd=rng(77);
 for(const p of PIECES){const el=document.createElement('div');el.className='piece'+(p.ink?' ink':'')+(p.cls?' '+p.cls:'');el.id='pc-'+p.id;
   el.style.cssText=`left:${p.x}px;top:${p.y}px;${p.w?`width:${p.w}px;`:''}${p.h?`height:${p.h}px;`:''}transform:rotate(${p.rot}deg)`;
