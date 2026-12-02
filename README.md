@@ -10,11 +10,11 @@ Open `presentation.html` in a browser. A key with the keyboard shortcuts shows o
 
 - **Presentation mode**: click, → or space to advance; ← to go back; 1–6 jump to a section.
 - **Video mode**: press **V** (or pick it on the key) and it plays by itself; space pauses.
-- **F** full screen · **N** speaker notes · **P** presenter window · **T** 20-minute timer · **R** pitch teleprompter · **S** paper sounds.
+- **F** full screen · **S** paper sounds · **K** hides the key.
 
 ## Editing
 
-The source is `build/src.html`. After editing it, rebuild:
+The source is `build/src.html`. After editing it, rebuild (some build inputs are kept locally):
 
 ```
 python3 build/build.py

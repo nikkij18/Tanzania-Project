@@ -6,3 +6,6 @@ build/contact_sheet.png
 .DS_Store
 .vercel
 .env*
+# Local build inputs
+build/notes.json
+build/.presenter-pass
